@@ -377,8 +377,8 @@ export function MessagesPage() {
     <div
       className={
         activeConversationId
-          ? 'h-dvh md:h-[calc(100dvh-3.5rem)] flex flex-col md:flex-row md:rounded-2xl md:bg-[#111614] md:border md:border-white/[0.07] md:overflow-hidden min-w-0'
-          : 'md:h-[calc(100dvh-3.5rem)] flex flex-col md:flex-row md:rounded-2xl md:bg-[#111614] md:border md:border-white/[0.07] md:overflow-hidden min-w-0'
+          ? 'h-dvh md:h-[calc(100dvh-3.5rem)] flex flex-col md:flex-row md:rounded-2xl md:bg-[#121215] md:border md:border-white/[0.08] md:border-t-white/[0.12] md:overflow-hidden min-w-0'
+          : 'md:h-[calc(100dvh-3.5rem)] flex flex-col md:flex-row md:rounded-2xl md:bg-[#121215] md:border md:border-white/[0.08] md:border-t-white/[0.12] md:overflow-hidden min-w-0'
       }
     >
       {/* Left Pane: Inbox List (hidden on mobile when inside an active thread) */}
@@ -386,17 +386,17 @@ export function MessagesPage() {
         aria-label="Conversations inbox"
         className={`${
           activeConversationId ? 'hidden md:flex' : 'flex'
-        } flex-col w-full md:w-80 lg:w-96 md:shrink-0 md:border-r md:border-white/[0.07] md:bg-[#111614] min-w-0`}
+        } flex-col w-full md:w-80 lg:w-96 md:shrink-0 md:border-r md:border-white/[0.08] md:bg-[#121215] min-w-0`}
       >
         <div className="flex items-center justify-between gap-3 pb-3 md:px-4 md:pt-4">
           <div className="flex items-center gap-2 min-w-0">
-            <h1 className="font-editorial text-2xl font-medium text-[#F2F5F3]">
+            <h1 className="text-2xl font-semibold tracking-tight text-[#FAFAFA]">
               Messages
             </h1>
             <span
               title={connected ? 'Real-time connected' : 'Reconnecting'}
               className={`h-2 w-2 rounded-full shrink-0 ${
-                connected ? 'bg-[#34D399]' : 'bg-[#6B7671]'
+                connected ? 'bg-[#10B981]' : 'bg-[#71717A]'
               }`}
             />
           </div>
@@ -404,30 +404,30 @@ export function MessagesPage() {
             type="button"
             onClick={() => setNewChatOpen(true)}
             aria-label="Start new 1-on-1 chat"
-            className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full bg-[#C5D9A9] text-[#080B0A] hover:bg-[#D3E3BC] text-xs font-semibold cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-full bg-[#6366F1] text-white hover:bg-[#4F46E5] active:scale-[0.98] transition duration-150 text-xs font-semibold cursor-pointer shrink-0"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             <span>New</span>
           </button>
         </div>
 
-        <div className="space-y-2.5 pb-3 md:px-4 md:border-b md:border-white/[0.07]">
-          <div className="flex items-center gap-2 rounded-full bg-[#111614] md:bg-[#080B0A] border border-white/[0.08] px-3 min-h-[40px]">
-            <Search className="h-3.5 w-3.5 text-[#9CA8A2] shrink-0" aria-hidden="true" />
+        <div className="space-y-2.5 pb-3 md:px-4 md:border-b md:border-white/[0.08]">
+          <div className="flex items-center gap-2 rounded-full bg-[#121215] md:bg-[#09090B] border border-white/[0.08] focus-within:border-[#6366F1]/70 px-3 min-h-[40px] transition-colors">
+            <Search className="h-3.5 w-3.5 text-[#A1A1AA] shrink-0" aria-hidden="true" />
             <input
               type="search"
               value={inboxSearch}
               onChange={(e) => setInboxSearch(e.target.value)}
               placeholder="Search chats & circles…"
               aria-label="Search conversations"
-              className="flex-1 min-w-0 bg-transparent text-xs text-[#F2F5F3] placeholder:text-[#6B7671] focus:outline-none"
+              className="flex-1 min-w-0 bg-transparent text-xs text-[#FAFAFA] placeholder:text-[#71717A] focus:outline-none"
             />
             {inboxSearch && (
               <button
                 type="button"
                 onClick={() => setInboxSearch('')}
                 aria-label="Clear inbox search"
-                className="text-[#9CA8A2] hover:text-[#F2F5F3] cursor-pointer"
+                className="text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -445,10 +445,10 @@ export function MessagesPage() {
                 type="button"
                 aria-pressed={inboxFilter === item.id}
                 onClick={() => setInboxFilter(item.id)}
-                className={`min-h-[30px] px-3 rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                className={`min-h-[30px] px-3 rounded-full text-xs font-medium active:scale-[0.98] transition duration-150 cursor-pointer ${
                   inboxFilter === item.id
-                    ? 'bg-[#C5D9A9] text-[#080B0A] font-semibold'
-                    : 'bg-[#171D1A] text-[#9CA8A2] hover:text-[#F2F5F3]'
+                    ? 'bg-[#6366F1] text-white font-semibold'
+                    : 'bg-[#18181B] text-[#A1A1AA] hover:text-[#FAFAFA]'
                 }`}
               >
                 {item.label}
@@ -463,7 +463,7 @@ export function MessagesPage() {
               {[1, 2, 3].map((i) => (
                 <div
                   key={i}
-                  className="flex items-center gap-3 p-3 rounded-xl bg-[#111614] border border-white/[0.06]"
+                  className="flex items-center gap-3 p-3 rounded-xl bg-[#121215] border border-white/[0.08]"
                 >
                   <div className="h-10 w-10 rounded-full bg-white/[0.06] animate-pulse shrink-0" />
                   <div className="flex-1 space-y-2">
@@ -474,25 +474,25 @@ export function MessagesPage() {
               ))}
             </div>
           ) : filteredConversations.length === 0 ? (
-            <div className="rounded-2xl bg-[#111614] md:bg-transparent border border-white/[0.07] md:border-none p-6 text-center space-y-2.5 mt-2">
-              <p className="text-sm font-medium text-[#F2F5F3]">
+            <div className="rounded-2xl bg-[#121215] md:bg-transparent border border-white/[0.08] md:border-none p-6 text-center space-y-2.5 mt-2">
+              <p className="text-sm font-medium text-[#FAFAFA]">
                 No conversations yet
               </p>
-              <p className="text-xs text-[#9CA8A2]">
+              <p className="text-xs text-[#A1A1AA]">
                 Start a 1-on-1 chat with a peer or join a Topic Circle channel.
               </p>
               <div className="pt-1 flex justify-center gap-2">
                 <button
                   type="button"
                   onClick={() => setNewChatOpen(true)}
-                  className="min-h-[36px] px-3.5 rounded-full bg-[#C5D9A9] text-[#080B0A] text-xs font-semibold cursor-pointer"
+                  className="min-h-[36px] px-3.5 rounded-full bg-[#6366F1] text-white hover:bg-[#4F46E5] active:scale-[0.98] transition duration-150 text-xs font-semibold cursor-pointer"
                 >
                   Start a DM
                 </button>
                 <button
                   type="button"
                   onClick={() => navigate('/circles')}
-                  className="min-h-[36px] px-3.5 rounded-full bg-[#171D1A] border border-white/[0.09] text-xs font-medium text-[#F2F5F3] cursor-pointer"
+                  className="min-h-[36px] px-3.5 rounded-full bg-[#18181B] border border-white/[0.09] text-xs font-medium text-[#FAFAFA] hover:border-white/[0.16] active:scale-[0.98] transition duration-150 cursor-pointer"
                 >
                   Circles
                 </button>
@@ -507,14 +507,14 @@ export function MessagesPage() {
                     <button
                       type="button"
                       onClick={() => openThread(conv.id)}
-                      className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-colors cursor-pointer ${
+                      className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition duration-150 cursor-pointer ${
                         isSelected
-                          ? 'bg-[#C5D9A9]/14 border border-[#C5D9A9]/25'
-                          : 'bg-[#111614] md:bg-transparent border border-white/[0.06] md:border-transparent hover:bg-white/[0.04]'
+                          ? 'bg-[#6366F1]/14 border border-[#6366F1]/30'
+                          : 'bg-[#121215] md:bg-transparent border border-white/[0.08] md:border-transparent hover:bg-white/[0.04]'
                       }`}
                     >
                       {conv.type === 'circle' ? (
-                        <div className="h-10 w-10 rounded-xl bg-[#171D1A] border border-white/[0.09] text-[#C5D9A9] flex items-center justify-center shrink-0">
+                        <div className="h-10 w-10 rounded-xl bg-[#18181B] border border-white/[0.09] text-[#818CF8] flex items-center justify-center shrink-0">
                           <Users className="h-4 w-4" aria-hidden="true" />
                         </div>
                       ) : (
@@ -528,15 +528,15 @@ export function MessagesPage() {
 
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-semibold text-[#F2F5F3] truncate">
+                          <p className="text-sm font-semibold text-[#FAFAFA] truncate">
                             {conv.title}
                           </p>
-                          <span className="text-[11px] text-[#6B7671] tabular-nums shrink-0">
+                          <span className="text-[11px] text-[#71717A] tabular-nums shrink-0">
                             {formatRelativeTime(conv.lastActivityAt)}
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-2 mt-0.5">
-                          <p className="text-xs text-[#9CA8A2] truncate">
+                          <p className="text-xs text-[#A1A1AA] truncate">
                             {conv.lastMessage
                               ? conv.type === 'circle'
                                 ? `${conv.lastMessage.senderName.split(' ')[0]}: ${conv.lastMessage.body}`
@@ -546,7 +546,7 @@ export function MessagesPage() {
                               : 'Say hello to start swapping'}
                           </p>
                           {conv.unreadCount > 0 && (
-                            <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1.5 rounded-full bg-[#34D399] text-[#080B0A] text-[10px] font-bold tabular-nums shrink-0">
+                            <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1.5 rounded-full bg-[#10B981] text-[#09090B] text-[10px] font-bold tabular-nums shrink-0">
                               {conv.unreadCount}
                             </span>
                           )}
@@ -566,38 +566,38 @@ export function MessagesPage() {
         aria-label="Active chat thread"
         className={`${
           activeConversationId ? 'flex' : 'hidden md:flex'
-        } flex-1 flex-col min-w-0 h-full bg-[#080B0A]`}
+        } flex-1 flex-col min-w-0 h-full bg-[#09090B]`}
       >
         {!activeConversationId ? (
           <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
-            <div className="h-12 w-12 rounded-2xl bg-[#111614] border border-white/[0.08] text-[#C5D9A9] flex items-center justify-center">
+            <div className="h-12 w-12 rounded-2xl bg-[#121215] border border-white/[0.08] border-t-white/[0.12] text-[#818CF8] flex items-center justify-center">
               <MessageSquare className="h-5 w-5" aria-hidden="true" />
             </div>
             <div className="space-y-1">
-              <h2 className="text-base font-semibold text-[#F2F5F3]">
+              <h2 className="text-base font-semibold tracking-tight text-[#FAFAFA]">
                 Select a conversation
               </h2>
-              <p className="text-xs text-[#9CA8A2] max-w-[36ch]">
+              <p className="text-xs text-[#A1A1AA] max-w-[36ch]">
                 Choose a 1-on-1 DM or Topic Circle channel on the left, or start a new chat.
               </p>
             </div>
           </div>
         ) : (
           <>
-            {/* Thread Header */}
-            <header className="h-14 shrink-0 px-3 sm:px-5 bg-[#111614]/92 backdrop-blur-md border-b border-white/[0.07] flex items-center justify-between gap-3">
+            {/* Sticky Frosted Thread Header */}
+            <header className="h-14 shrink-0 px-3 sm:px-5 bg-[#09090B]/80 backdrop-blur-xl border-b border-white/10 flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 min-w-0">
                 <button
                   type="button"
                   onClick={() => setSearchParams({})}
                   aria-label="Back to messages"
-                  className="md:hidden h-9 w-9 rounded-full flex items-center justify-center text-[#9CA8A2] hover:text-[#F2F5F3] hover:bg-white/[0.06] cursor-pointer shrink-0"
+                  className="md:hidden h-9 w-9 rounded-full flex items-center justify-center text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.06] active:scale-95 transition duration-150 cursor-pointer shrink-0"
                 >
                   <ArrowLeft className="h-5 w-5" aria-hidden="true" />
                 </button>
 
                 {activeConversation?.type === 'circle' ? (
-                  <div className="h-9 w-9 rounded-xl bg-[#171D1A] border border-white/[0.09] text-[#C5D9A9] flex items-center justify-center shrink-0">
+                  <div className="h-9 w-9 rounded-xl bg-[#18181B] border border-white/[0.09] text-[#818CF8] flex items-center justify-center shrink-0">
                     <Users className="h-4 w-4" aria-hidden="true" />
                   </div>
                 ) : (
@@ -610,10 +610,10 @@ export function MessagesPage() {
                 )}
 
                 <div className="min-w-0">
-                  <h2 className="text-sm font-semibold text-[#F2F5F3] truncate">
+                  <h2 className="text-sm font-semibold tracking-tight text-[#FAFAFA] truncate">
                     {activeConversation?.title || 'Loading thread…'}
                   </h2>
-                  <p className="text-[11px] text-[#9CA8A2] truncate">
+                  <p className="text-[11px] text-[#A1A1AA] truncate">
                     {activeConversation?.type === 'circle'
                       ? `${activeConversation.topic} · ${activeConversation.memberCount} members`
                       : activeConversation?.peer?.isOnline
@@ -640,7 +640,7 @@ export function MessagesPage() {
                   <button
                     type="button"
                     onClick={handleLoadOlder}
-                    className="rounded-full bg-[#111614] border border-white/[0.08] px-3.5 py-1.5 text-xs text-[#9CA8A2] hover:text-[#F2F5F3] cursor-pointer"
+                    className="rounded-full bg-[#121215] border border-white/[0.08] px-3.5 py-1.5 text-xs text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
                   >
                     Load earlier messages
                   </button>
@@ -654,16 +654,16 @@ export function MessagesPage() {
                       key={idx}
                       className={`flex ${idx % 2 === 0 ? 'justify-end' : 'justify-start'}`}
                     >
-                      <div className="h-11 w-48 rounded-2xl bg-[#111614] animate-pulse" />
+                      <div className="h-11 w-48 rounded-2xl bg-[#121215] animate-pulse" />
                     </div>
                   ))}
                 </div>
               ) : messages.length === 0 ? (
                 <div className="py-12 text-center space-y-1">
-                  <p className="text-sm font-medium text-[#F2F5F3]">
+                  <p className="text-sm font-medium text-[#FAFAFA]">
                     Start the conversation
                   </p>
-                  <p className="text-xs text-[#9CA8A2]">
+                  <p className="text-xs text-[#A1A1AA]">
                     Say hello or propose a time for your next skill-swap session.
                   </p>
                 </div>
@@ -683,21 +683,21 @@ export function MessagesPage() {
                       }`}
                     >
                       {!isMine && activeConversation?.type === 'circle' && (
-                        <span className="text-[11px] text-[#9CA8A2] mb-1 px-1">
+                        <span className="text-[11px] text-[#A1A1AA] mb-1 px-1">
                           {msg.senderName}
                         </span>
                       )}
                       <div
                         className={`max-w-[82%] sm:max-w-[70%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed break-words ${
                           isMine
-                            ? 'bg-[#C5D9A9] text-[#080B0A] rounded-br-sm'
-                            : 'bg-[#161D1A] text-[#F2F5F3] border border-white/[0.08] rounded-bl-sm'
+                            ? 'bg-[#6366F1] text-white rounded-br-sm'
+                            : 'bg-[#18181B] text-[#FAFAFA] border border-white/[0.08] rounded-bl-sm'
                         }`}
                       >
                         <p className="whitespace-pre-wrap">{msg.body}</p>
                         <p
                           className={`text-[10px] mt-1 tabular-nums text-right ${
-                            isMine ? 'text-[#080B0A]/65' : 'text-[#6B7671]'
+                            isMine ? 'text-white/70' : 'text-[#71717A]'
                           }`}
                         >
                           {timeLabel}
@@ -713,7 +713,7 @@ export function MessagesPage() {
 
             {/* Live Typing Indicator */}
             {activeTypingNames.length > 0 && (
-              <div className="px-4 pb-1.5 text-xs text-[#34D399]">
+              <div className="px-4 pb-1.5 text-xs text-[#10B981]">
                 {activeTypingNames.length === 1
                   ? `${activeTypingNames[0]} is typing…`
                   : `${activeTypingNames.length} people are typing…`}
@@ -723,7 +723,7 @@ export function MessagesPage() {
             {/* Sticky Composer (sits flush at bottom with safe-area-inset-bottom on mobile) */}
             <form
               onSubmit={handleSend}
-              className="shrink-0 bg-[#111614]/95 backdrop-blur-xl border-t border-white/[0.08] px-3 sm:px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] md:pb-3"
+              className="shrink-0 bg-[#09090B]/80 backdrop-blur-xl border-t border-white/10 px-3 sm:px-4 py-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] md:pb-3"
             >
               <label htmlFor="chat-composer" className="visually-hidden">
                 Write a message
@@ -737,13 +737,13 @@ export function MessagesPage() {
                   onChange={handleDraftChange}
                   onKeyDown={handleComposerKeyDown}
                   placeholder="Write a message…"
-                  className="studio-input flex-1 min-w-0 min-h-[44px] max-h-32 rounded-2xl bg-[#080B0A] border border-white/[0.09] focus:border-[#C5D9A9]/70 px-3.5 py-2.5 text-[15px] text-[#F2F5F3] placeholder:text-[#6B7671] resize-none leading-snug"
+                  className="studio-input flex-1 min-w-0 min-h-[44px] max-h-32 rounded-2xl bg-[#121215] border border-white/[0.08] focus:border-[#6366F1]/80 px-3.5 py-2.5 text-[15px] text-[#FAFAFA] placeholder:text-[#71717A] resize-none leading-snug transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={!draft.trim() || sending}
                   aria-label="Send message"
-                  className="h-11 w-11 shrink-0 rounded-full bg-[#C5D9A9] text-[#080B0A] hover:bg-[#D3E3BC] active:scale-95 transition duration-150 flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="h-11 w-11 shrink-0 rounded-full bg-[#6366F1] text-white hover:bg-[#4F46E5] active:scale-95 transition duration-150 flex items-center justify-center cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <ArrowUp className="h-5 w-5 stroke-[2.2]" aria-hidden="true" />
                 </button>

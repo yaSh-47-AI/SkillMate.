@@ -135,14 +135,14 @@ export function AppShell() {
       : 'Jump directly into a swap, circle, or thread';
 
   return (
-    <div className="min-h-dvh bg-[#080B0A] text-[#F2F5F3] flex flex-col md:flex-row">
+    <div className="min-h-dvh text-[#FAFAFA] flex flex-col md:flex-row">
       {/* Desktop Left Sidebar */}
-      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 md:left-0 bg-[#111614] border-r border-white/[0.07] z-20">
-        <div className="flex items-center gap-2.5 px-5 h-16 border-b border-white/[0.07]">
-          <div className="h-8 w-8 rounded-lg bg-[#C5D9A9] text-[#080B0A] flex items-center justify-center font-bold text-sm select-none">
+      <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 md:left-0 bg-[#121215] border-r border-white/[0.08] z-20">
+        <div className="flex items-center gap-2.5 px-5 h-16 border-b border-white/[0.08]">
+          <div className="h-8 w-8 rounded-lg bg-[#6366F1] text-white flex items-center justify-center font-bold text-sm select-none">
             SM
           </div>
-          <span className="font-semibold tracking-tight text-[#F2F5F3] text-base">
+          <span className="font-semibold tracking-tight text-[#FAFAFA] text-base">
             SkillMate
           </span>
         </div>
@@ -151,7 +151,7 @@ export function AppShell() {
           <button
             type="button"
             onClick={openQuickSheet}
-            className="w-full min-h-[44px] rounded-full bg-[#C5D9A9] text-[#080B0A] hover:bg-[#D3E3BC] active:scale-[0.98] transition duration-150 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full min-h-[44px] rounded-full bg-[#6366F1] text-white hover:bg-[#4F46E5] active:scale-[0.98] transition duration-150 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>Quick Action</span>
@@ -167,8 +167,8 @@ export function AppShell() {
               className={({ isActive }) =>
                 `flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150 ${
                   isActive
-                    ? 'bg-[#C5D9A9]/14 text-[#C5D9A9]'
-                    : 'text-[#9CA8A2] hover:text-[#F2F5F3] hover:bg-white/[0.04]'
+                    ? 'bg-[#6366F1]/14 text-[#818CF8]'
+                    : 'text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.05]'
                 }`
               }
             >
@@ -177,7 +177,7 @@ export function AppShell() {
                 <span>{label}</span>
               </span>
               {to === '/messages' && unreadTotal > 0 && (
-                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#34D399] text-[#080B0A] text-[11px] font-bold tabular-nums">
+                <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-[#10B981] text-[#09090B] text-[11px] font-bold tabular-nums">
                   {unreadTotal > 99 ? '99+' : unreadTotal}
                 </span>
               )}
@@ -188,8 +188,8 @@ export function AppShell() {
             className={({ isActive }) =>
               `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150 ${
                 isActive
-                  ? 'bg-[#C5D9A9]/14 text-[#C5D9A9]'
-                  : 'text-[#9CA8A2] hover:text-[#F2F5F3] hover:bg-white/[0.04]'
+                  ? 'bg-[#6366F1]/14 text-[#818CF8]'
+                  : 'text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.05]'
               }`
             }
           >
@@ -198,14 +198,14 @@ export function AppShell() {
           </NavLink>
         </nav>
 
-        <div className="p-3 border-t border-white/[0.07]">
-          <div className="flex items-center gap-3 p-2 rounded-xl bg-[#080B0A]/60 border border-white/[0.06]">
+        <div className="p-3 border-t border-white/[0.08]">
+          <div className="flex items-center gap-3 p-2 rounded-xl bg-[#09090B]/70 border border-white/[0.07]">
             <Avatar name={user?.fullName} src={user?.avatarUrl} online size="sm" />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold text-[#F2F5F3] truncate">
+              <p className="text-xs font-semibold text-[#FAFAFA] truncate">
                 {user?.fullName}
               </p>
-              <p className="text-[11px] text-[#9CA8A2] truncate">
+              <p className="text-[11px] text-[#A1A1AA] truncate">
                 {user?.college || user?.city || 'Student'}
               </p>
             </div>
@@ -214,7 +214,7 @@ export function AppShell() {
               onClick={logout}
               title="Sign out"
               aria-label="Sign out"
-              className="h-8 w-8 rounded-lg flex items-center justify-center text-[#9CA8A2] hover:text-[#F87171] hover:bg-white/[0.05] transition-colors cursor-pointer shrink-0"
+              className="h-8 w-8 rounded-lg flex items-center justify-center text-[#A1A1AA] hover:text-[#F87171] hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
             >
               <LogOut className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -224,12 +224,12 @@ export function AppShell() {
 
       {/* Mobile Compact Header (hidden inside active mobile chat thread) */}
       {!inMobileChatThread && (
-        <header className="md:hidden sticky top-0 z-20 h-14 px-4 bg-[#080B0A]/88 backdrop-blur-md border-b border-white/[0.07] flex items-center justify-between">
+        <header className="md:hidden sticky top-0 z-20 h-14 px-4 bg-[#09090B]/80 backdrop-blur-xl border-b border-white/10 flex items-center justify-between">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="h-7 w-7 rounded-lg bg-[#C5D9A9] text-[#080B0A] flex items-center justify-center font-bold text-xs shrink-0 select-none">
+            <div className="h-7 w-7 rounded-lg bg-[#6366F1] text-white flex items-center justify-center font-bold text-xs shrink-0 select-none">
               SM
             </div>
-            <span className="font-semibold tracking-tight text-[#F2F5F3] text-sm truncate">
+            <span className="font-semibold tracking-tight text-[#FAFAFA] text-sm truncate">
               SkillMate
             </span>
           </div>
@@ -237,7 +237,7 @@ export function AppShell() {
             type="button"
             onClick={() => navigate('/profile')}
             aria-label="Open profile"
-            className="flex items-center gap-2 rounded-full p-1 hover:bg-white/[0.05] transition-colors cursor-pointer"
+            className="flex items-center gap-2 rounded-full p-1 hover:bg-white/[0.06] active:scale-95 transition duration-150 cursor-pointer"
           >
             <Avatar name={user?.fullName} src={user?.avatarUrl} online size="sm" />
           </button>
@@ -265,7 +265,7 @@ export function AppShell() {
       {!inMobileChatThread && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#111614]/90 backdrop-blur-xl border-t border-white/[0.08] pb-[env(safe-area-inset-bottom)]"
+          className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#09090B]/80 backdrop-blur-xl border-t border-white/10 pb-[env(safe-area-inset-bottom)]"
         >
           <div className="grid grid-cols-5 items-center h-16 px-1">
             {NAV_ITEMS.slice(0, 2).map(({ to, label, icon: Icon, end }) => (
@@ -274,10 +274,10 @@ export function AppShell() {
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  `flex flex-col items-center justify-center gap-1 min-w-0 py-1.5 rounded-xl transition-colors ${
+                  `flex flex-col items-center justify-center gap-1 min-w-0 py-1.5 rounded-xl transition-colors duration-150 ${
                     isActive
-                      ? 'text-[#C5D9A9]'
-                      : 'text-[#9CA8A2] hover:text-[#F2F5F3]'
+                      ? 'text-[#818CF8]'
+                      : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
                   }`
                 }
               >
@@ -291,7 +291,7 @@ export function AppShell() {
                 type="button"
                 onClick={openQuickSheet}
                 aria-label="Open quick actions"
-                className="h-11 w-11 rounded-full bg-[#C5D9A9] text-[#080B0A] hover:bg-[#D3E3BC] active:scale-95 transition duration-150 flex items-center justify-center cursor-pointer border border-[#080B0A]/20"
+                className="h-11 w-11 rounded-full bg-[#6366F1] text-white hover:bg-[#4F46E5] active:scale-95 transition duration-150 flex items-center justify-center cursor-pointer border border-white/15"
               >
                 <Plus className="h-5 w-5 stroke-[2.4]" aria-hidden="true" />
               </button>
@@ -302,17 +302,17 @@ export function AppShell() {
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `relative flex flex-col items-center justify-center gap-1 min-w-0 py-1.5 rounded-xl transition-colors ${
+                  `relative flex flex-col items-center justify-center gap-1 min-w-0 py-1.5 rounded-xl transition-colors duration-150 ${
                     isActive
-                      ? 'text-[#C5D9A9]'
-                      : 'text-[#9CA8A2] hover:text-[#F2F5F3]'
+                      ? 'text-[#818CF8]'
+                      : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
                   }`
                 }
               >
                 <div className="relative">
                   <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
                   {to === '/messages' && unreadTotal > 0 && (
-                    <span className="absolute -top-1 -right-1.5 h-2.5 w-2.5 rounded-full bg-[#34D399] ring-2 ring-[#111614]" />
+                    <span className="absolute -top-1 -right-1.5 h-2.5 w-2.5 rounded-full bg-[#10B981] ring-2 ring-[#09090B]" />
                   )}
                 </div>
                 <span className="text-[11px] font-medium truncate">{label}</span>
@@ -338,19 +338,19 @@ export function AppShell() {
                   key={item.title}
                   type="button"
                   onClick={item.action}
-                  className="w-full flex items-center gap-3.5 p-3.5 rounded-xl bg-[#171D1A] border border-white/[0.07] hover:border-white/[0.14] hover:bg-[#1C2420] active:scale-[0.99] transition duration-150 text-left cursor-pointer"
+                  className="w-full flex items-center gap-3.5 p-3.5 rounded-xl bg-[#18181B] border border-white/[0.08] border-t-white/[0.12] hover:border-white/[0.16] hover:bg-[#1F1F24] active:scale-[0.99] transition duration-150 text-left cursor-pointer"
                 >
-                  <div className="h-10 w-10 rounded-xl bg-[#C5D9A9]/14 text-[#C5D9A9] flex items-center justify-center shrink-0">
+                  <div className="h-10 w-10 rounded-xl bg-[#6366F1]/15 text-[#818CF8] flex items-center justify-center shrink-0">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-semibold text-[#F2F5F3] truncate">
+                    <p className="text-sm font-semibold text-[#FAFAFA] truncate">
                       {item.title}
                     </p>
-                    <p className="text-xs text-[#9CA8A2] truncate">{item.description}</p>
+                    <p className="text-xs text-[#A1A1AA] truncate">{item.description}</p>
                   </div>
                   <ChevronRight
-                    className="h-4 w-4 text-[#6B7671] shrink-0"
+                    className="h-4 w-4 text-[#71717A] shrink-0"
                     aria-hidden="true"
                   />
                 </button>
@@ -364,7 +364,7 @@ export function AppShell() {
             <button
               type="button"
               onClick={() => setSheetView('menu')}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CA8A2] hover:text-[#F2F5F3] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back</span>
@@ -383,7 +383,7 @@ export function AppShell() {
             <button
               type="button"
               onClick={() => setSheetView('menu')}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9CA8A2] hover:text-[#F2F5F3] cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back</span>
@@ -412,7 +412,7 @@ export function AppShell() {
             <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="quick-circle-desc"
-                className="text-xs font-semibold tracking-wide text-[#9CA8A2]"
+                className="text-xs font-semibold tracking-wide text-[#A1A1AA]"
               >
                 Description
               </label>
@@ -425,7 +425,7 @@ export function AppShell() {
                 value={circleDescription}
                 onChange={(e) => setCircleDescription(e.target.value)}
                 placeholder="What members trade, review, or study together."
-                className="studio-input w-full rounded-xl bg-[#080B0A] border border-white/[0.09] focus:border-[#C5D9A9]/70 px-3.5 py-2.5 text-sm text-[#F2F5F3] placeholder:text-[#6B7671] resize-none"
+                className="studio-input w-full rounded-xl bg-[#09090B] border border-white/[0.08] focus:border-[#6366F1]/80 px-3.5 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#71717A] resize-none transition-colors"
               />
             </div>
 

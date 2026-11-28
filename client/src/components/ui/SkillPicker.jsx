@@ -54,19 +54,19 @@ export function SkillPicker({
 
   const chipStyle =
     tone === 'have'
-      ? 'bg-[#C5D9A9]/15 text-[#C5D9A9] border border-[#C5D9A9]/30'
-      : 'bg-[#171D1A] text-[#F2F5F3] border border-white/[0.12]';
+      ? 'bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30'
+      : 'bg-[#18181B] text-[#FAFAFA] border border-white/[0.1]';
 
   return (
     <div className="space-y-3">
       <div className="flex items-baseline justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold text-[#F2F5F3]">{title}</h2>
+          <h2 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">{title}</h2>
           {description && (
-            <p className="text-xs text-[#9CA8A2] mt-0.5">{description}</p>
+            <p className="text-xs text-[#A1A1AA] mt-0.5">{description}</p>
           )}
         </div>
-        <span className="text-xs text-[#6B7671] tabular-nums shrink-0">
+        <span className="text-xs text-[#71717A] tabular-nums shrink-0">
           {selected.length}/10
         </span>
       </div>
@@ -105,7 +105,7 @@ export function SkillPicker({
           }}
           placeholder="Type a skill or pick below..."
           aria-label={title}
-          className="studio-input flex-1 min-w-0 min-h-[44px] rounded-xl bg-[#080B0A] border border-white/[0.09] focus:border-[#C5D9A9]/70 px-3.5 py-2 text-sm text-[#F2F5F3] placeholder:text-[#6B7671]"
+          className="studio-input flex-1 min-w-0 min-h-[44px] rounded-xl bg-[#09090B] border border-white/[0.08] focus:border-[#6366F1]/80 px-3.5 py-2 text-sm text-[#FAFAFA] placeholder:text-[#71717A] transition-colors"
         />
         <Button
           type="button"
@@ -127,7 +127,7 @@ export function SkillPicker({
               type="button"
               disabled={selected.length >= 10}
               onClick={() => onAdd(name)}
-              className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs text-[#9CA8A2] bg-[#080B0A] border border-white/[0.07] hover:border-white/[0.16] hover:text-[#F2F5F3] transition-colors cursor-pointer disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs text-[#A1A1AA] bg-[#09090B] border border-white/[0.08] hover:border-[#6366F1]/40 hover:text-[#FAFAFA] active:scale-[0.98] transition duration-150 cursor-pointer disabled:opacity-40"
             >
               <Plus className="h-3 w-3" aria-hidden="true" />
               <span>{name}</span>

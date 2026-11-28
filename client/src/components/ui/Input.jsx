@@ -33,13 +33,13 @@ export function Input({
       {label && (
         <label
           htmlFor={inputId}
-          className="text-xs font-semibold tracking-wide text-[#9CA8A2]"
+          className="text-xs font-semibold tracking-wide text-[#A1A1AA]"
         >
           {label}
         </label>
       )}
       {hint && (
-        <p id={hintId} className="text-xs text-[#6B7671] leading-snug">
+        <p id={hintId} className="text-xs text-[#71717A] leading-snug">
           {hint}
         </p>
       )}
@@ -50,9 +50,9 @@ export function Input({
           type={effectiveType}
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={describedBy}
-          className={`studio-input w-full min-h-[44px] rounded-xl bg-[#080B0A] border ${
-            error ? 'border-[#F87171]' : 'border-white/[0.09] focus:border-[#C5D9A9]/70'
-          } px-3.5 py-2.5 text-[15px] text-[#F2F5F3] placeholder:text-[#6B7671] transition-colors duration-150 ${
+          className={`studio-input w-full min-h-[44px] rounded-xl bg-[#09090B] border ${
+            error ? 'border-[#F87171]' : 'border-white/[0.08] focus:border-[#6366F1]/80'
+          } px-3.5 py-2.5 text-[15px] text-[#FAFAFA] placeholder:text-[#71717A] transition-colors duration-150 ${
             showPasswordToggle ? 'pr-11' : ''
           } ${inputClassName}`}
           {...props}
@@ -63,7 +63,7 @@ export function Input({
             onClick={() => setRevealed((prev) => !prev)}
             aria-label={revealed ? 'Hide password' : 'Show password'}
             aria-pressed={revealed}
-            className="absolute inset-y-0 right-1 flex items-center justify-center w-10 text-[#9CA8A2] hover:text-[#F2F5F3] transition-colors cursor-pointer"
+            className="absolute inset-y-0 right-1 flex items-center justify-center w-10 text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors cursor-pointer"
           >
             {revealed ? (
               <EyeOff className="h-4 w-4" aria-hidden="true" />

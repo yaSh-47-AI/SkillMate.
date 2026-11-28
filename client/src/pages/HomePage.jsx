@@ -71,19 +71,19 @@ export function HomePage() {
     <div className="space-y-5 min-w-0">
       <header className="flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#F2F5F3] truncate">
+          <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#FAFAFA] truncate">
             {greeting}, {firstName}.
           </h1>
-          <p className="text-xs sm:text-sm text-[#9CA8A2] mt-0.5 truncate">
+          <p className="text-xs sm:text-sm text-[#A1A1AA] mt-0.5 truncate">
             {[user?.college, user?.city].filter(Boolean).join(' · ') || 'Peer Skill Studio'}
           </p>
         </div>
         <Link
           to="/discover"
-          className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#171D1A] border border-white/[0.08] hover:border-white/[0.16] px-3.5 py-2 text-xs font-medium text-[#F2F5F3] transition-colors shrink-0"
+          className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#18181B] border border-white/[0.08] border-t-white/[0.12] hover:border-white/[0.16] active:scale-[0.98] px-3.5 py-2 text-xs font-medium text-[#FAFAFA] transition duration-150 shrink-0"
         >
           <span>Find swaps</span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#C5D9A9]" aria-hidden="true" />
+          <ArrowRight className="h-3.5 w-3.5 text-[#818CF8]" aria-hidden="true" />
         </Link>
       </header>
 
@@ -104,41 +104,41 @@ export function HomePage() {
       )}
 
       {/* Unified 3-Metric Strip */}
-      <Card className="grid grid-cols-3 divide-x divide-white/[0.07] overflow-hidden">
+      <Card className="grid grid-cols-3 divide-x divide-white/[0.08] overflow-hidden">
         <Link
           to="/discover"
-          className="p-3.5 sm:p-4 hover:bg-white/[0.03] transition-colors min-w-0"
+          className="p-3.5 sm:p-4 hover:bg-white/[0.04] transition-colors duration-150 min-w-0"
         >
-          <p className="text-xl sm:text-2xl font-semibold text-[#F2F5F3] tabular-nums">
+          <p className="text-xl sm:text-2xl font-semibold tracking-tight text-[#FAFAFA] tabular-nums">
             {loading ? '—' : metrics.connectionsCount}
           </p>
-          <p className="text-xs text-[#9CA8A2] mt-0.5 truncate">Connections</p>
+          <p className="text-xs text-[#A1A1AA] mt-0.5 truncate">Connections</p>
         </Link>
         <Link
           to="/circles"
-          className="p-3.5 sm:p-4 hover:bg-white/[0.03] transition-colors min-w-0"
+          className="p-3.5 sm:p-4 hover:bg-white/[0.04] transition-colors duration-150 min-w-0"
         >
-          <p className="text-xl sm:text-2xl font-semibold text-[#F2F5F3] tabular-nums">
+          <p className="text-xl sm:text-2xl font-semibold tracking-tight text-[#FAFAFA] tabular-nums">
             {loading ? '—' : metrics.circlesCount}
           </p>
-          <p className="text-xs text-[#9CA8A2] mt-0.5 truncate">My Circles</p>
+          <p className="text-xs text-[#A1A1AA] mt-0.5 truncate">My Circles</p>
         </Link>
         <Link
           to="/messages"
-          className="p-3.5 sm:p-4 hover:bg-white/[0.03] transition-colors min-w-0"
+          className="p-3.5 sm:p-4 hover:bg-white/[0.04] transition-colors duration-150 min-w-0"
         >
           <div className="flex items-center gap-1.5">
-            <p className="text-xl sm:text-2xl font-semibold text-[#F2F5F3] tabular-nums">
+            <p className="text-xl sm:text-2xl font-semibold tracking-tight text-[#FAFAFA] tabular-nums">
               {loading ? '—' : metrics.unreadDmsCount}
             </p>
             {metrics.unreadDmsCount > 0 && (
               <span
-                className="h-2 w-2 rounded-full bg-[#34D399] shrink-0"
+                className="h-2 w-2 rounded-full bg-[#10B981] shrink-0"
                 aria-hidden="true"
               />
             )}
           </div>
-          <p className="text-xs text-[#9CA8A2] mt-0.5 truncate">Unread DMs</p>
+          <p className="text-xs text-[#A1A1AA] mt-0.5 truncate">Unread DMs</p>
         </Link>
       </Card>
 
@@ -148,31 +148,33 @@ export function HomePage() {
           <div className="min-w-0">
             <div className="flex items-center gap-2">
               <span
-                className="h-2 w-2 rounded-full bg-[#34D399] shrink-0"
+                className="h-2 w-2 rounded-full bg-[#10B981] shrink-0"
                 aria-hidden="true"
               />
-              <h2 className="text-sm font-semibold text-[#F2F5F3]">Match Pulse</h2>
+              <h2 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
+                Match Pulse
+              </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#9CA8A2] mt-1">
+            <p className="text-xs sm:text-sm text-[#A1A1AA] mt-1">
               {loading ? 'Computing skill-swap compatibility…' : pulse.headline}
             </p>
           </div>
-          <span className="text-2xl sm:text-3xl font-semibold text-[#C5D9A9] tabular-nums shrink-0 leading-none">
+          <span className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#818CF8] tabular-nums shrink-0 leading-none">
             {loading ? '—' : `${pulse.score}%`}
           </span>
         </div>
 
-        {/* Clearly visible Sage progress bar */}
+        {/* Vibrant Indigo-to-Violet Gradient Progress Bar */}
         <div
           role="progressbar"
           aria-label="Match Pulse readiness"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={loading ? 0 : pulse.score}
-          className="h-2.5 w-full rounded-full bg-[#080B0A] border border-white/[0.07] overflow-hidden"
+          className="h-2.5 w-full rounded-full bg-[#09090B] border border-white/[0.08] overflow-hidden"
         >
           <div
-            className="h-full rounded-full bg-[#C5D9A9] transition-all duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-[#6366F1] via-[#7C3AED] to-[#8B5CF6] transition-all duration-300"
             style={{ width: `${loading ? 0 : pulse.score}%` }}
           />
         </div>
@@ -184,10 +186,10 @@ export function HomePage() {
               <Link
                 key={skill.slug}
                 to={`/discover?skill=${encodeURIComponent(skill.slug)}`}
-                className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium active:scale-[0.98] transition duration-150 ${
                   skill.kind === 'have'
-                    ? 'bg-[#C5D9A9]/14 text-[#C5D9A9] border border-[#C5D9A9]/25 hover:bg-[#C5D9A9]/22'
-                    : 'bg-[#171D1A] text-[#F2F5F3] border border-white/[0.08] hover:border-white/[0.16]'
+                    ? 'bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30 hover:bg-[#6366F1]/22'
+                    : 'bg-[#18181B] text-[#FAFAFA] border border-white/[0.08] hover:border-white/[0.16]'
                 }`}
               >
                 <span>{skill.name}</span>
@@ -196,25 +198,25 @@ export function HomePage() {
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-3 pt-1 border-t border-white/[0.06] text-xs">
+        <div className="flex items-center justify-between gap-3 pt-1 border-t border-white/[0.08] text-xs">
           {pulse.topMatch ? (
-            <p className="text-[#9CA8A2] truncate min-w-0">
+            <p className="text-[#A1A1AA] truncate min-w-0">
               Top match:{' '}
-              <span className="text-[#F2F5F3] font-medium">
+              <span className="text-[#FAFAFA] font-medium">
                 {pulse.topMatch.fullName}
               </span>{' '}
-              <span className="text-[#34D399] tabular-nums">
+              <span className="text-[#10B981] font-medium tabular-nums">
                 ({pulse.topMatch.matchPercent}%)
               </span>
             </p>
           ) : (
-            <p className="text-[#9CA8A2] truncate">
+            <p className="text-[#A1A1AA] truncate">
               Browse peers to start your first swap
             </p>
           )}
           <Link
             to="/discover"
-            className="inline-flex items-center gap-1 font-semibold text-[#C5D9A9] hover:text-[#D3E3BC] shrink-0"
+            className="inline-flex items-center gap-1 font-semibold text-[#818CF8] hover:text-[#FAFAFA] transition-colors shrink-0"
           >
             <span>Explore</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -226,15 +228,15 @@ export function HomePage() {
       {incomingRequests.length > 0 && (
         <section aria-label="Pending swap requests" className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-[#F2F5F3]">
+            <h2 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
               Incoming requests
             </h2>
-            <span className="text-xs text-[#9CA8A2] tabular-nums">
+            <span className="text-xs text-[#A1A1AA] tabular-nums">
               {incomingRequests.length}
             </span>
           </div>
-          <Card className="divide-y divide-white/[0.06] overflow-hidden">
-            <ul className="divide-y divide-white/[0.06]">
+          <Card className="divide-y divide-white/[0.08] overflow-hidden">
+            <ul className="divide-y divide-white/[0.08]">
               {incomingRequests.map((reqItem) => (
                 <li
                   key={reqItem.connectionId}
@@ -247,10 +249,10 @@ export function HomePage() {
                     size="sm"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium text-[#F2F5F3] truncate">
+                    <p className="text-sm font-medium text-[#FAFAFA] truncate">
                       {reqItem.user.fullName}
                     </p>
-                    <p className="text-xs text-[#9CA8A2] truncate">
+                    <p className="text-xs text-[#A1A1AA] truncate">
                       {[reqItem.user.college, reqItem.user.city]
                         .filter(Boolean)
                         .join(' · ') || 'Wants to swap skills'}
@@ -291,12 +293,12 @@ export function HomePage() {
       {/* Tight Native-Style Rows: Active Chats & Circles */}
       <section aria-label="Active chats and circles" className="space-y-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-[#F2F5F3]">
+          <h2 className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
             Active chats &amp; circles
           </h2>
           <Link
             to="/messages"
-            className="text-xs font-medium text-[#9CA8A2] hover:text-[#F2F5F3]"
+            className="text-xs font-medium text-[#A1A1AA] hover:text-[#FAFAFA] transition-colors"
           >
             All messages
           </Link>
@@ -304,7 +306,7 @@ export function HomePage() {
 
         <Card className="overflow-hidden">
           {loading ? (
-            <div className="divide-y divide-white/[0.06]">
+            <div className="divide-y divide-white/[0.08]">
               {[1, 2, 3].map((row) => (
                 <div key={row} className="flex items-center gap-3 px-4 py-3.5">
                   <div className="h-9 w-9 rounded-full bg-white/[0.06] animate-pulse shrink-0" />
@@ -318,14 +320,14 @@ export function HomePage() {
           ) : recentActivity.length === 0 ? (
             <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <div className="h-9 w-9 rounded-xl bg-[#C5D9A9]/14 text-[#C5D9A9] flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-xl bg-[#6366F1]/15 text-[#818CF8] flex items-center justify-center shrink-0">
                   <Sparkles className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-sm font-medium text-[#F2F5F3]">
+                  <p className="text-sm font-medium text-[#FAFAFA]">
                     No active threads yet
                   </p>
-                  <p className="text-xs text-[#9CA8A2] mt-0.5">
+                  <p className="text-xs text-[#A1A1AA] mt-0.5">
                     Join a Topic Circle or connect with a peer in Discover to start chatting.
                   </p>
                 </div>
@@ -333,20 +335,20 @@ export function HomePage() {
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   to="/circles"
-                  className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-full bg-[#171D1A] border border-white/[0.09] text-xs font-medium text-[#F2F5F3] hover:border-white/[0.16]"
+                  className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-full bg-[#18181B] border border-white/[0.08] border-t-white/[0.12] text-xs font-medium text-[#FAFAFA] hover:border-white/[0.16] active:scale-[0.98] transition duration-150"
                 >
                   Browse circles
                 </Link>
                 <Link
                   to="/discover"
-                  className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-full bg-[#C5D9A9] text-xs font-semibold text-[#080B0A] hover:bg-[#D3E3BC]"
+                  className="inline-flex items-center justify-center min-h-[38px] px-3.5 rounded-full bg-[#6366F1] text-xs font-semibold text-white hover:bg-[#4F46E5] active:scale-[0.98] transition duration-150"
                 >
                   Discover
                 </Link>
               </div>
             </div>
           ) : (
-            <ul className="divide-y divide-white/[0.06]">
+            <ul className="divide-y divide-white/[0.08]">
               {recentActivity.map((item) => {
                 const targetUrl =
                   item.type === 'circle'
@@ -356,10 +358,10 @@ export function HomePage() {
                   <li key={item.conversationId}>
                     <Link
                       to={targetUrl}
-                      className="flex items-center gap-3 px-4 py-3 hover:bg-white/[0.03] active:bg-white/[0.05] transition-colors"
+                      className="flex items-center gap-3 px-4 py-3 hover:bg-white/[0.04] active:bg-white/[0.06] transition-colors duration-150"
                     >
                       {item.type === 'circle' ? (
-                        <div className="h-9 w-9 rounded-xl bg-[#171D1A] border border-white/[0.08] text-[#C5D9A9] flex items-center justify-center shrink-0">
+                        <div className="h-9 w-9 rounded-xl bg-[#18181B] border border-white/[0.08] text-[#818CF8] flex items-center justify-center shrink-0">
                           <Users className="h-4 w-4" aria-hidden="true" />
                         </div>
                       ) : (
@@ -372,24 +374,24 @@ export function HomePage() {
                       )}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-medium text-[#F2F5F3] truncate">
+                          <p className="text-sm font-medium text-[#FAFAFA] truncate">
                             {item.title}
                           </p>
-                          <span className="text-[11px] text-[#6B7671] tabular-nums shrink-0">
+                          <span className="text-[11px] text-[#71717A] tabular-nums shrink-0">
                             {formatRelativeTime(item.activityAt)}
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-2 mt-0.5">
-                          <p className="text-xs text-[#9CA8A2] truncate">
+                          <p className="text-xs text-[#A1A1AA] truncate">
                             {item.subtitle}
                           </p>
                           {item.unreadCount > 0 ? (
-                            <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1.5 rounded-full bg-[#34D399] text-[#080B0A] text-[10px] font-bold tabular-nums shrink-0">
+                            <span className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1.5 rounded-full bg-[#10B981] text-[#09090B] text-[10px] font-bold tabular-nums shrink-0">
                               {item.unreadCount}
                             </span>
                           ) : (
                             <MessageSquare
-                              className="h-3.5 w-3.5 text-[#6B7671] shrink-0"
+                              className="h-3.5 w-3.5 text-[#71717A] shrink-0"
                               aria-hidden="true"
                             />
                           )}

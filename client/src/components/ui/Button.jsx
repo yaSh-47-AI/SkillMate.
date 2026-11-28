@@ -2,11 +2,11 @@ import { Loader2 } from 'lucide-react';
 
 const VARIANTS = {
   primary:
-    'bg-[#C5D9A9] text-[#080B0A] hover:bg-[#D3E3BC] active:scale-[0.98] font-semibold',
+    'bg-[#6366F1] text-white hover:bg-[#4F46E5] active:scale-[0.98] font-semibold',
   secondary:
-    'bg-[#171D1A] text-[#F2F5F3] border border-white/[0.09] hover:border-white/[0.16] hover:bg-[#1E2622] active:scale-[0.98] font-medium',
+    'bg-[#18181B] text-[#FAFAFA] border border-white/[0.08] border-t-white/[0.12] hover:border-white/[0.16] hover:bg-[#222227] active:scale-[0.98] font-medium',
   ghost:
-    'bg-transparent text-[#9CA8A2] hover:text-[#F2F5F3] hover:bg-white/[0.05] active:scale-[0.98] font-medium',
+    'bg-transparent text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.06] active:scale-[0.98] font-medium',
   danger:
     'bg-[#F87171]/12 text-[#F87171] border border-[#F87171]/25 hover:bg-[#F87171]/20 active:scale-[0.98] font-medium',
 };

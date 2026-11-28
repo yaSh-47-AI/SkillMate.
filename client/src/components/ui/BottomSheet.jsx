@@ -71,7 +71,7 @@ export function BottomSheet({ open, onClose, title, subtitle, children }) {
       aria-labelledby={titleId}
       className="studio-sheet"
     >
-      <div className="w-full rounded-t-[20px] md:rounded-2xl bg-[#111614]/95 backdrop-blur-xl border border-white/[0.09] px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] md:pb-5">
+      <div className="w-full rounded-t-[20px] md:rounded-2xl bg-[#121215]/95 backdrop-blur-xl border border-white/[0.08] border-t-white/[0.12] px-5 pt-3 pb-[calc(1.25rem+env(safe-area-inset-bottom))] md:pb-5">
         <div
           className="mx-auto mb-3 h-1 w-9 rounded-full bg-white/15 md:hidden"
           aria-hidden="true"
@@ -80,19 +80,19 @@ export function BottomSheet({ open, onClose, title, subtitle, children }) {
           <div className="min-w-0">
             <h2
               id={titleId}
-              className="text-base font-semibold text-[#F2F5F3] truncate"
+              className="text-base font-semibold tracking-tight text-[#FAFAFA] truncate"
             >
               {title}
             </h2>
             {subtitle && (
-              <p className="text-xs text-[#9CA8A2] mt-0.5">{subtitle}</p>
+              <p className="text-xs text-[#A1A1AA] mt-0.5">{subtitle}</p>
             )}
           </div>
           <button
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Close sheet"
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#171D1A] border border-white/[0.07] text-[#9CA8A2] hover:text-[#F2F5F3] hover:border-white/[0.14] transition-colors cursor-pointer"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#18181B] border border-white/[0.08] text-[#A1A1AA] hover:text-[#FAFAFA] hover:border-white/[0.16] active:scale-95 transition duration-150 cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

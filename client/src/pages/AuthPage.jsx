@@ -43,22 +43,22 @@ export function AuthPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#080B0A] text-[#F2F5F3] flex flex-col justify-center px-4 py-10">
+    <div className="min-h-dvh text-[#FAFAFA] flex flex-col justify-center px-4 py-10">
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-[#C5D9A9] text-[#080B0A] flex items-center justify-center font-bold text-sm select-none">
+          <div className="h-9 w-9 rounded-xl bg-[#6366F1] text-white flex items-center justify-center font-bold text-sm select-none">
             SM
           </div>
-          <span className="text-base font-semibold tracking-tight text-[#F2F5F3]">
+          <span className="text-base font-semibold tracking-tight text-[#FAFAFA]">
             SkillMate
           </span>
         </div>
 
         <div className="space-y-2">
-          <h1 className="font-editorial text-3xl sm:text-4xl font-medium tracking-tight text-[#F2F5F3]">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#FAFAFA]">
             {isSignup ? 'Join the peer studio.' : 'Welcome back.'}
           </h1>
-          <p className="text-sm text-[#9CA8A2] leading-relaxed max-w-[42ch]">
+          <p className="text-sm text-[#A1A1AA] leading-relaxed max-w-[42ch]">
             {isSignup
               ? 'Trade what you know for what you want to learn, join topic circles, and message peers in real time.'
               : 'Sign in to check your skill-swap matches, active circles, and direct messages.'}
@@ -69,17 +69,17 @@ export function AuthPage() {
           <div
             role="tablist"
             aria-label="Authentication mode"
-            className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#080B0A] border border-white/[0.07] mb-6"
+            className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#09090B] border border-white/[0.08] mb-6"
           >
             <button
               type="button"
               role="tab"
               aria-selected={!isSignup}
               onClick={() => switchMode('login')}
-              className={`min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              className={`min-h-[40px] rounded-full text-xs font-semibold transition duration-150 active:scale-[0.98] cursor-pointer ${
                 !isSignup
-                  ? 'bg-[#C5D9A9] text-[#080B0A]'
-                  : 'text-[#9CA8A2] hover:text-[#F2F5F3]'
+                  ? 'bg-[#6366F1] text-white'
+                  : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
               }`}
             >
               Sign in
@@ -89,10 +89,10 @@ export function AuthPage() {
               role="tab"
               aria-selected={isSignup}
               onClick={() => switchMode('signup')}
-              className={`min-h-[40px] rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              className={`min-h-[40px] rounded-full text-xs font-semibold transition duration-150 active:scale-[0.98] cursor-pointer ${
                 isSignup
-                  ? 'bg-[#C5D9A9] text-[#080B0A]'
-                  : 'text-[#9CA8A2] hover:text-[#F2F5F3]'
+                  ? 'bg-[#6366F1] text-white'
+                  : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
               }`}
             >
               Create account

@@ -18,12 +18,12 @@ export function Avatar({ name, src, online = false, size = 'md', className = '' 
         <img
           src={src}
           alt={name || 'Student avatar'}
-          className={`${SIZES[size] || SIZES.md} rounded-full object-cover border border-white/[0.09] bg-[#171D1A]`}
+          className={`${SIZES[size] || SIZES.md} rounded-full object-cover border border-white/[0.1] bg-[#18181B]`}
         />
       ) : (
         <div
           aria-hidden="true"
-          className={`${SIZES[size] || SIZES.md} rounded-full bg-[#171D1A] border border-white/[0.09] flex items-center justify-center font-semibold text-[#C5D9A9] select-none`}
+          className={`${SIZES[size] || SIZES.md} rounded-full bg-[#18181B] border border-white/[0.1] flex items-center justify-center font-semibold text-[#818CF8] select-none`}
         >
           {getInitials(name)}
         </div>
@@ -31,7 +31,7 @@ export function Avatar({ name, src, online = false, size = 'md', className = '' 
       {online && (
         <span
           title="Online"
-          className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[#34D399] ring-2 ring-[#111614]"
+          className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-[#10B981] ring-2 ring-[#121215]"
         />
       )}
     </div>

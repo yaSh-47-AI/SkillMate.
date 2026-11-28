@@ -86,7 +86,7 @@ export function ProfilePage() {
   return (
     <div className="space-y-5 min-w-0 max-w-3xl">
       <header className="flex items-center justify-between gap-3">
-        <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#F2F5F3]">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#FAFAFA]">
           Profile
         </h1>
         {!editing ? (
@@ -105,7 +105,7 @@ export function ProfilePage() {
       {savedNotice && !editing && (
         <div
           role="status"
-          className="rounded-xl bg-[#34D399]/10 border border-[#34D399]/25 px-4 py-2.5 text-xs text-[#34D399] flex items-center gap-2"
+          className="rounded-xl bg-[#10B981]/10 border border-[#10B981]/25 px-4 py-2.5 text-xs text-[#10B981] flex items-center gap-2"
         >
           <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Profile and skill preferences updated.</span>
@@ -117,34 +117,34 @@ export function ProfilePage() {
           <div className="flex items-center gap-4 min-w-0">
             <Avatar name={user?.fullName} src={user?.avatarUrl} online size="lg" />
             <div className="min-w-0 flex-1">
-              <h2 className="text-base font-semibold text-[#F2F5F3] truncate">
+              <h2 className="text-base font-semibold tracking-tight text-[#FAFAFA] truncate">
                 {user?.fullName}
               </h2>
-              <p className="text-sm text-[#9CA8A2] truncate">
+              <p className="text-sm text-[#A1A1AA] truncate">
                 {[user?.college, user?.city].filter(Boolean).join(' · ')}
               </p>
-              <p className="text-xs text-[#6B7671] truncate mt-0.5">{user?.email}</p>
+              <p className="text-xs text-[#71717A] truncate mt-0.5">{user?.email}</p>
             </div>
           </div>
 
           {user?.bio ? (
-            <p className="text-sm text-[#F2F5F3]/90 leading-relaxed max-w-[65ch]">
+            <p className="text-sm text-[#FAFAFA]/90 leading-relaxed max-w-[65ch]">
               {user.bio}
             </p>
           ) : (
-            <p className="text-xs text-[#6B7671]">
+            <p className="text-xs text-[#71717A]">
               Add a short bio so peers know what kind of skill swap you are looking for.
             </p>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-white/[0.07]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-white/[0.08]">
             <div className="space-y-2">
-              <h3 className="text-xs font-semibold text-[#9CA8A2]">Skills I Have</h3>
+              <h3 className="text-xs font-semibold text-[#A1A1AA]">Skills I Have</h3>
               <div className="flex flex-wrap gap-1.5">
                 {(user?.skillsHave || []).map((skill) => (
                   <span
                     key={skill.id || skill.name}
-                    className="rounded-full bg-[#C5D9A9]/14 text-[#C5D9A9] border border-[#C5D9A9]/25 px-3 py-1 text-xs font-medium"
+                    className="rounded-full bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30 px-3 py-1 text-xs font-medium"
                   >
                     {skill.name}
                   </span>
@@ -153,12 +153,12 @@ export function ProfilePage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xs font-semibold text-[#9CA8A2]">Skills I Want</h3>
+              <h3 className="text-xs font-semibold text-[#A1A1AA]">Skills I Want</h3>
               <div className="flex flex-wrap gap-1.5">
                 {(user?.skillsWant || []).map((skill) => (
                   <span
                     key={skill.id || skill.name}
-                    className="rounded-full bg-[#171D1A] border border-white/[0.09] text-[#F2F5F3] px-3 py-1 text-xs font-medium"
+                    className="rounded-full bg-[#18181B] border border-white/[0.09] text-[#FAFAFA] px-3 py-1 text-xs font-medium"
                   >
                     {skill.name}
                   </span>
@@ -167,7 +167,7 @@ export function ProfilePage() {
             </div>
           </div>
 
-          <div className="pt-3 border-t border-white/[0.07] flex justify-end">
+          <div className="pt-3 border-t border-white/[0.08] flex justify-end">
             <Button variant="danger" size="sm" onClick={logout}>
               <LogOut className="h-4 w-4" aria-hidden="true" />
               <span>Sign out</span>
@@ -209,11 +209,11 @@ export function ProfilePage() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="profile-bio"
-                  className="text-xs font-semibold tracking-wide text-[#9CA8A2]"
+                  className="text-xs font-semibold tracking-wide text-[#A1A1AA]"
                 >
                   Bio
                 </label>
-                <span className="text-xs text-[#6B7671] tabular-nums">
+                <span className="text-xs text-[#71717A] tabular-nums">
                   {bio.length}/280
                 </span>
               </div>
@@ -223,11 +223,11 @@ export function ProfilePage() {
                 maxLength={280}
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
-                className="studio-input w-full rounded-xl bg-[#080B0A] border border-white/[0.09] focus:border-[#C5D9A9]/70 px-3.5 py-2.5 text-[15px] text-[#F2F5F3] placeholder:text-[#6B7671] resize-none"
+                className="studio-input w-full rounded-xl bg-[#09090B] border border-white/[0.08] focus:border-[#6366F1]/80 px-3.5 py-2.5 text-[15px] text-[#FAFAFA] placeholder:text-[#71717A] resize-none transition-colors"
               />
             </div>
 
-            <div className="border-t border-white/[0.07] pt-5">
+            <div className="border-t border-white/[0.08] pt-5">
               <SkillPicker
                 title="Skills I Have"
                 selected={skillsHave}
@@ -240,7 +240,7 @@ export function ProfilePage() {
               />
             </div>
 
-            <div className="border-t border-white/[0.07] pt-5">
+            <div className="border-t border-white/[0.08] pt-5">
               <SkillPicker
                 title="Skills I Want to Learn"
                 selected={skillsWant}

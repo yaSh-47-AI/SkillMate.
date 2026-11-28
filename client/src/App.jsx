@@ -12,12 +12,12 @@ import { ProfilePage } from './pages/ProfilePage.jsx';
 
 function LoadingScreen() {
   return (
-    <div className="min-h-dvh bg-[#080B0A] flex items-center justify-center px-4">
+    <div className="min-h-dvh bg-[#09090B] flex items-center justify-center px-4">
       <div className="flex flex-col items-center gap-3">
-        <div className="h-9 w-9 rounded-xl bg-[#C5D9A9] text-[#080B0A] flex items-center justify-center font-bold text-sm animate-pulse">
+        <div className="h-9 w-9 rounded-xl bg-[#6366F1] text-white flex items-center justify-center font-bold text-sm animate-pulse">
           SM
         </div>
-        <p className="text-xs text-[#9CA8A2]">Loading studio…</p>
+        <p className="text-xs text-[#A1A1AA]">Loading studio…</p>
       </div>
     </div>
   );

@@ -13,8 +13,8 @@ export default defineConfig({
         name: 'SkillMate v2',
         short_name: 'SkillMate',
         description: 'Student skill-matching, topic circles, and real-time messaging.',
-        theme_color: '#080B0A',
-        background_color: '#080B0A',
+        theme_color: '#09090B',
+        background_color: '#09090B',
         display: 'standalone',
         start_url: '/',
         icons: [

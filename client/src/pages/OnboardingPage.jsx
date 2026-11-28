@@ -70,14 +70,16 @@ export function OnboardingPage() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#080B0A] text-[#F2F5F3] px-4 py-8 sm:py-12">
+    <div className="min-h-dvh text-[#FAFAFA] px-4 py-8 sm:py-12">
       <div className="mx-auto w-full max-w-2xl space-y-6">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="h-8 w-8 rounded-lg bg-[#C5D9A9] text-[#080B0A] flex items-center justify-center font-bold text-xs select-none">
+            <div className="h-8 w-8 rounded-lg bg-[#6366F1] text-white flex items-center justify-center font-bold text-xs select-none">
               SM
             </div>
-            <span className="text-sm font-semibold text-[#F2F5F3]">SkillMate</span>
+            <span className="text-sm font-semibold tracking-tight text-[#FAFAFA]">
+              SkillMate
+            </span>
           </div>
 
           {user?.onboardingCompleted && (
@@ -93,10 +95,10 @@ export function OnboardingPage() {
         </div>
 
         <div className="space-y-2">
-          <h1 className="font-editorial text-3xl font-medium tracking-tight text-[#F2F5F3]">
+          <h1 className="text-3xl font-semibold tracking-tight text-[#FAFAFA]">
             Set up your skill exchange.
           </h1>
-          <p className="text-sm text-[#9CA8A2] max-w-[54ch]">
+          <p className="text-sm text-[#A1A1AA] max-w-[54ch]">
             Tell peers what you can teach, what you want to pick up next, and where you study.
           </p>
         </div>
@@ -130,11 +132,11 @@ export function OnboardingPage() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="bio"
-                  className="text-xs font-semibold tracking-wide text-[#9CA8A2]"
+                  className="text-xs font-semibold tracking-wide text-[#A1A1AA]"
                 >
                   Short bio
                 </label>
-                <span className="text-xs text-[#6B7671] tabular-nums">
+                <span className="text-xs text-[#71717A] tabular-nums">
                   {bio.length}/280
                 </span>
               </div>
@@ -146,11 +148,11 @@ export function OnboardingPage() {
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 placeholder="CS junior building React interfaces, looking to swap frontend reviews for product design or SQL practice."
-                className="studio-input w-full rounded-xl bg-[#080B0A] border border-white/[0.09] focus:border-[#C5D9A9]/70 px-3.5 py-2.5 text-[15px] text-[#F2F5F3] placeholder:text-[#6B7671] resize-none"
+                className="studio-input w-full rounded-xl bg-[#09090B] border border-white/[0.08] focus:border-[#6366F1]/80 px-3.5 py-2.5 text-[15px] text-[#FAFAFA] placeholder:text-[#71717A] resize-none transition-colors"
               />
             </div>
 
-            <div className="border-t border-white/[0.07] pt-5">
+            <div className="border-t border-white/[0.08] pt-5">
               <SkillPicker
                 title="Skills I Have"
                 description="Topics you can mentor, review, or practice with another student."
@@ -164,7 +166,7 @@ export function OnboardingPage() {
               />
             </div>
 
-            <div className="border-t border-white/[0.07] pt-5">
+            <div className="border-t border-white/[0.08] pt-5">
               <SkillPicker
                 title="Skills I Want to Learn"
                 description="Topics you are actively learning and want to swap for."

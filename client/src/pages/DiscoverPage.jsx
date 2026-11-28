@@ -122,32 +122,32 @@ export function DiscoverPage() {
   return (
     <div className="space-y-4 min-w-0">
       <header className="space-y-1">
-        <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#F2F5F3]">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#FAFAFA]">
           Discover peers
         </h1>
-        <p className="text-xs sm:text-sm text-[#9CA8A2]">
+        <p className="text-xs sm:text-sm text-[#A1A1AA]">
           Ranked by bidirectional skill-swap overlap across skills you offer and want.
         </p>
       </header>
 
       {/* Sleek Pill Search Bar + Inline Filter Toggle */}
       <div className="space-y-2.5">
-        <div className="flex items-center gap-2 rounded-full bg-[#111614] border border-white/[0.08] focus-within:border-[#C5D9A9]/60 px-3.5 min-h-[46px] transition-colors">
-          <Search className="h-4 w-4 text-[#9CA8A2] shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-2 rounded-full bg-[#121215] border border-white/[0.08] border-t-white/[0.12] focus-within:border-[#6366F1]/70 px-3.5 min-h-[46px] transition-colors">
+          <Search className="h-4 w-4 text-[#A1A1AA] shrink-0" aria-hidden="true" />
           <input
             type="search"
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
             placeholder="Search peers, skills, college, or city…"
             aria-label="Search peers by name, skill, college, or city"
-            className="flex-1 min-w-0 bg-transparent text-sm text-[#F2F5F3] placeholder:text-[#6B7671] focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-sm text-[#FAFAFA] placeholder:text-[#71717A] focus:outline-none"
           />
           {queryText && (
             <button
               type="button"
               onClick={() => setQueryText('')}
               aria-label="Clear search"
-              className="h-7 w-7 rounded-full flex items-center justify-center text-[#9CA8A2] hover:text-[#F2F5F3] hover:bg-white/[0.07] cursor-pointer shrink-0"
+              className="h-7 w-7 rounded-full flex items-center justify-center text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.07] transition-colors cursor-pointer shrink-0"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -157,10 +157,10 @@ export function DiscoverPage() {
             onClick={() => setFiltersOpen((prev) => !prev)}
             aria-expanded={filtersOpen}
             aria-label="Toggle match filters"
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer shrink-0 ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium active:scale-[0.98] transition duration-150 cursor-pointer shrink-0 ${
               filtersOpen || activeFilter !== 'top'
-                ? 'bg-[#C5D9A9]/15 text-[#C5D9A9]'
-                : 'bg-[#171D1A] text-[#9CA8A2] hover:text-[#F2F5F3]'
+                ? 'bg-[#6366F1]/15 text-[#818CF8]'
+                : 'bg-[#18181B] text-[#A1A1AA] hover:text-[#FAFAFA]'
             }`}
           >
             <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden="true" />
@@ -178,10 +178,10 @@ export function DiscoverPage() {
                   type="button"
                   aria-pressed={selected}
                   onClick={() => setActiveFilter(f.id)}
-                  className={`min-h-[34px] rounded-full px-3.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`min-h-[34px] rounded-full px-3.5 py-1 text-xs font-semibold active:scale-[0.98] transition duration-150 cursor-pointer ${
                     selected
-                      ? 'bg-[#C5D9A9] text-[#080B0A]'
-                      : 'bg-[#111614] text-[#9CA8A2] border border-white/[0.07] hover:text-[#F2F5F3] hover:border-white/[0.14]'
+                      ? 'bg-[#6366F1] text-white'
+                      : 'bg-[#121215] text-[#A1A1AA] border border-white/[0.08] hover:text-[#FAFAFA] hover:border-white/[0.16]'
                   }`}
                 >
                   {f.label}
@@ -195,17 +195,17 @@ export function DiscoverPage() {
       {/* Horizontal Complementary Skills Rail */}
       {complementarySkills.length > 0 && (
         <div className="space-y-1.5 min-w-0">
-          <p className="text-xs font-semibold text-[#9CA8A2]">
+          <p className="text-xs font-semibold text-[#A1A1AA]">
             Complementary skills
           </p>
           <div className="flex flex-nowrap items-center gap-2 overflow-x-auto no-scrollbar pb-1 min-w-0">
             <button
               type="button"
               onClick={() => setActiveSkill('')}
-              className={`shrink-0 min-h-[34px] rounded-full px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+              className={`shrink-0 min-h-[34px] rounded-full px-3 py-1 text-xs font-semibold active:scale-[0.98] transition duration-150 cursor-pointer ${
                 activeSkill === ''
-                  ? 'bg-[#C5D9A9] text-[#080B0A]'
-                  : 'bg-[#111614] text-[#9CA8A2] border border-white/[0.07] hover:text-[#F2F5F3]'
+                  ? 'bg-[#6366F1] text-white'
+                  : 'bg-[#121215] text-[#A1A1AA] border border-white/[0.08] hover:text-[#FAFAFA]'
               }`}
             >
               All skills
@@ -219,22 +219,22 @@ export function DiscoverPage() {
                   onClick={() =>
                     setActiveSkill((prev) => (prev === item.slug ? '' : item.slug))
                   }
-                  className={`shrink-0 inline-flex items-center gap-1.5 min-h-[34px] rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`shrink-0 inline-flex items-center gap-1.5 min-h-[34px] rounded-full px-3 py-1 text-xs font-medium active:scale-[0.98] transition duration-150 cursor-pointer ${
                     selected
-                      ? 'bg-[#C5D9A9] text-[#080B0A] font-semibold'
-                      : 'bg-[#111614] text-[#F2F5F3] border border-white/[0.07] hover:border-white/[0.15]'
+                      ? 'bg-[#6366F1] text-white font-semibold'
+                      : 'bg-[#121215] text-[#FAFAFA] border border-white/[0.08] hover:border-white/[0.16]'
                   }`}
                 >
                   {item.matchesMyWant && !selected && (
                     <span
-                      className="h-1.5 w-1.5 rounded-full bg-[#34D399] shrink-0"
+                      className="h-1.5 w-1.5 rounded-full bg-[#10B981] shrink-0"
                       aria-hidden="true"
                     />
                   )}
                   <span>{item.name}</span>
                   <span
                     className={`tabular-nums text-[11px] ${
-                      selected ? 'text-[#080B0A]/75' : 'text-[#6B7671]'
+                      selected ? 'text-white/80' : 'text-[#71717A]'
                     }`}
                   >
                     {item.peerCount}
@@ -280,10 +280,10 @@ export function DiscoverPage() {
         </div>
       ) : peers.length === 0 ? (
         <Card className="p-6 text-center space-y-2">
-          <p className="text-sm font-medium text-[#F2F5F3]">
+          <p className="text-sm font-medium text-[#FAFAFA]">
             No matching peers found
           </p>
-          <p className="text-xs text-[#9CA8A2] max-w-[44ch] mx-auto">
+          <p className="text-xs text-[#A1A1AA] max-w-[44ch] mx-auto">
             {queryText || activeSkill || activeFilter !== 'top'
               ? 'Try clearing your search or switching back to Top matches.'
               : 'Other students will appear here as soon as they finish onboarding.'}
@@ -326,25 +326,25 @@ export function DiscoverPage() {
                         />
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center gap-1 min-w-0">
-                            <h2 className="text-sm font-semibold text-[#F2F5F3] truncate">
+                            <h2 className="text-sm font-semibold tracking-tight text-[#FAFAFA] truncate">
                               {peer.fullName}
                             </h2>
                             {peer.isVerified && (
                               <BadgeCheck
-                                className="h-3.5 w-3.5 text-[#34D399] shrink-0"
+                                className="h-3.5 w-3.5 text-[#10B981] shrink-0"
                                 aria-label="Verified student"
                               />
                             )}
                           </div>
-                          <p className="text-xs text-[#9CA8A2] truncate">
+                          <p className="text-xs text-[#A1A1AA] truncate">
                             {[peer.college, peer.city].filter(Boolean).join(' · ')}
                           </p>
                         </div>
                       </div>
 
-                      <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#171D1A] border border-white/[0.08] px-2.5 py-1 text-xs font-semibold text-[#F2F5F3] tabular-nums whitespace-nowrap">
+                      <span className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#18181B] border border-white/[0.08] px-2.5 py-1 text-xs font-semibold text-[#FAFAFA] tabular-nums whitespace-nowrap">
                         <span
-                          className="h-1.5 w-1.5 rounded-full bg-[#34D399] shrink-0"
+                          className="h-1.5 w-1.5 rounded-full bg-[#10B981] shrink-0"
                           aria-hidden="true"
                         />
                         <span>{peer.matchPercent}% match</span>
@@ -352,7 +352,7 @@ export function DiscoverPage() {
                     </div>
 
                     {peer.bio && (
-                      <p className="text-xs text-[#9CA8A2] leading-relaxed line-clamp-2">
+                      <p className="text-xs text-[#A1A1AA] leading-relaxed line-clamp-2">
                         {peer.bio}
                       </p>
                     )}
@@ -361,7 +361,7 @@ export function DiscoverPage() {
                     <div className="space-y-2">
                       {peer.skillsHave.length > 0 && (
                         <div className="space-y-1">
-                          <p className="text-[11px] font-medium text-[#6B7671]">
+                          <p className="text-[11px] font-medium text-[#71717A]">
                             Teaches
                           </p>
                           <div className="flex flex-wrap gap-1.5">
@@ -370,8 +370,8 @@ export function DiscoverPage() {
                                 key={s.id}
                                 className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
                                   teachOverlap.has(s.slug)
-                                    ? 'bg-[#C5D9A9]/15 text-[#C5D9A9] border border-[#C5D9A9]/30'
-                                    : 'bg-[#171D1A] text-[#9CA8A2] border border-white/[0.06]'
+                                    ? 'bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30'
+                                    : 'bg-[#18181B] text-[#A1A1AA] border border-white/[0.07]'
                                 }`}
                               >
                                 {s.name}
@@ -383,7 +383,7 @@ export function DiscoverPage() {
 
                       {peer.skillsWant.length > 0 && (
                         <div className="space-y-1">
-                          <p className="text-[11px] font-medium text-[#6B7671]">
+                          <p className="text-[11px] font-medium text-[#71717A]">
                             Learning
                           </p>
                           <div className="flex flex-wrap gap-1.5">
@@ -392,8 +392,8 @@ export function DiscoverPage() {
                                 key={s.id}
                                 className={`rounded-full px-2.5 py-1 text-[11px] font-medium ${
                                   wantOverlap.has(s.slug)
-                                    ? 'bg-[#C5D9A9]/15 text-[#C5D9A9] border border-[#C5D9A9]/30'
-                                    : 'bg-[#080B0A] text-[#9CA8A2] border border-white/[0.07]'
+                                    ? 'bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/30'
+                                    : 'bg-[#09090B] text-[#A1A1AA] border border-white/[0.08]'
                                 }`}
                               >
                                 {s.name}
@@ -406,8 +406,8 @@ export function DiscoverPage() {
                   </div>
 
                   {/* Tactile Connect / Sent / Accept / Message Controls */}
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
-                    <span className="text-[11px] text-[#6B7671] truncate">
+                  <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                    <span className="text-[11px] text-[#71717A] truncate">
                       {peer.isMutualSwap
                         ? 'Mutual swap'
                         : peer.isNearby
@@ -418,9 +418,9 @@ export function DiscoverPage() {
                     {peer.connectionState === 'connected' ? (
                       <Link
                         to={`/messages?peer=${peer.id}`}
-                        className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full bg-[#171D1A] border border-white/[0.1] hover:border-white/[0.2] text-xs font-semibold text-[#F2F5F3] transition-colors shrink-0"
+                        className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 rounded-full bg-[#18181B] border border-white/[0.09] hover:border-white/[0.18] active:scale-[0.98] text-xs font-semibold text-[#FAFAFA] transition duration-150 shrink-0"
                       >
-                        <MessageSquare className="h-3.5 w-3.5 text-[#C5D9A9]" aria-hidden="true" />
+                        <MessageSquare className="h-3.5 w-3.5 text-[#818CF8]" aria-hidden="true" />
                         <span>Message</span>
                       </Link>
                     ) : peer.connectionState === 'sent' ? (
@@ -429,7 +429,7 @@ export function DiscoverPage() {
                         variant="secondary"
                         disabled={isBusy}
                         onClick={() => handleRespond(peer, 'cancel')}
-                        className="shrink-0 text-[#C5D9A9]"
+                        className="shrink-0 text-[#818CF8]"
                       >
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Sent</span>

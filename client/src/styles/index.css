@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  --color-canvas: #080B0A;
-  --color-card: #111614;
-  --color-surface: #171D1A;
-  --color-sage: #C5D9A9;
-  --color-sage-hover: #D3E3BC;
-  --color-ink: #F2F5F3;
-  --color-ink-secondary: #9CA8A2;
-  --color-ink-muted: #6B7671;
-  --color-emerald: #34D399;
+  --color-canvas: #09090B;
+  --color-card: #121215;
+  --color-surface: #18181B;
+  --color-indigo: #6366F1;
+  --color-indigo-hover: #4F46E5;
+  --color-indigo-soft: #818CF8;
+  --color-ink: #FAFAFA;
+  --color-ink-secondary: #A1A1AA;
+  --color-ink-muted: #71717A;
+  --color-emerald: #10B981;
   --color-danger: #F87171;
-  --color-hairline: rgba(255, 255, 255, 0.07);
-  --color-hairline-strong: rgba(255, 255, 255, 0.14);
+  --color-hairline: rgba(255, 255, 255, 0.08);
+  --color-hairline-top: rgba(255, 255, 255, 0.12);
 
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-display: "Playfair Display", Georgia, serif;
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    background-color: #080B0A;
-    color: #F2F5F3;
+    background-color: #09090B;
+    color: #FAFAFA;
     font-family: var(--font-sans);
     -webkit-tap-highlight-color: transparent;
   }
@@ -30,14 +30,16 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background-color: #080B0A;
-    color: #F2F5F3;
+    background-color: #09090B;
+    background-image: radial-gradient(85% 420px at 50% -40px, rgba(99, 102, 241, 0.11), transparent 72%);
+    background-attachment: fixed;
+    color: #FAFAFA;
     overflow-x: clip;
   }
 
   ::selection {
-    background-color: rgba(197, 217, 169, 0.28);
-    color: #F2F5F3;
+    background-color: rgba(99, 102, 241, 0.32);
+    color: #FFFFFF;
   }
 
   /* Quiet dark scrollbars */
@@ -48,13 +50,9 @@
 
   /* Consistent accessible focus outline */
   :focus-visible {
-    outline: 2px solid #C5D9A9;
+    outline: 2px solid #818CF8;
     outline-offset: 2px;
   }
-}
-
-.font-editorial {
-  font-family: var(--font-display);
 }
 
 .tabular-nums {
@@ -85,11 +83,11 @@
 /* Form autofill and post-interaction validation styling */
 .studio-input:is(:autofill, :-webkit-autofill) {
   box-shadow:
-    inset 0 0 0 2px rgba(197, 217, 169, 0.45),
-    inset 0 0 0 100vmax #080B0A;
-  -webkit-text-fill-color: #F2F5F3;
-  caret-color: #F2F5F3;
-  border-color: rgba(197, 217, 169, 0.45);
+    inset 0 0 0 2px rgba(99, 102, 241, 0.45),
+    inset 0 0 0 100vmax #09090B;
+  -webkit-text-fill-color: #FAFAFA;
+  caret-color: #FAFAFA;
+  border-color: rgba(99, 102, 241, 0.55);
 }
 
 .studio-input:is(:user-invalid, .user-invalid-fallback) {
@@ -102,7 +100,7 @@ dialog.studio-sheet {
   padding: 0;
   border: none;
   background: transparent;
-  color: #F2F5F3;
+  color: #FAFAFA;
   max-width: 100%;
   width: 100%;
   max-height: 88dvh;
@@ -120,8 +118,8 @@ dialog.studio-sheet:modal {
 }
 
 dialog.studio-sheet::backdrop {
-  background: rgba(4, 6, 5, 0.72);
-  backdrop-filter: blur(8px);
+  background: rgba(5, 5, 7, 0.74);
+  backdrop-filter: blur(10px);
   overflow: hidden;
   overscroll-behavior: contain;
 }

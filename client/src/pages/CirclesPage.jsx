@@ -138,7 +138,7 @@ export function CirclesPage() {
     <div className="space-y-4 min-w-0">
       {/* Compact Header (zero marketing-hero bloat) */}
       <header className="flex items-center justify-between gap-3">
-        <h1 className="font-editorial text-2xl sm:text-3xl font-medium text-[#F2F5F3]">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#FAFAFA]">
           Circles
         </h1>
         <Button
@@ -157,23 +157,23 @@ export function CirclesPage() {
         role="tablist"
         aria-label="Circle views"
         onKeyDown={handleTabKeyDown}
-        className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#111614] border border-white/[0.07] max-w-md"
+        className="grid grid-cols-2 gap-1 p-1 rounded-full bg-[#121215] border border-white/[0.08] max-w-md"
       >
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'my'}
           onClick={() => setTab('my')}
-          className={`min-h-[38px] rounded-full text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`min-h-[38px] rounded-full text-xs font-semibold transition duration-150 active:scale-[0.98] flex items-center justify-center gap-1.5 cursor-pointer ${
             tab === 'my'
-              ? 'bg-[#C5D9A9] text-[#080B0A]'
-              : 'text-[#9CA8A2] hover:text-[#F2F5F3]'
+              ? 'bg-[#6366F1] text-white'
+              : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
           }`}
         >
           <span>My Circles</span>
           <span
             className={`tabular-nums text-[11px] ${
-              tab === 'my' ? 'text-[#080B0A]/75' : 'text-[#6B7671]'
+              tab === 'my' ? 'text-white/80' : 'text-[#71717A]'
             }`}
           >
             {myCircles.length}
@@ -184,16 +184,16 @@ export function CirclesPage() {
           role="tab"
           aria-selected={tab === 'explore'}
           onClick={() => setTab('explore')}
-          className={`min-h-[38px] rounded-full text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
+          className={`min-h-[38px] rounded-full text-xs font-semibold transition duration-150 active:scale-[0.98] flex items-center justify-center gap-1.5 cursor-pointer ${
             tab === 'explore'
-              ? 'bg-[#C5D9A9] text-[#080B0A]'
-              : 'text-[#9CA8A2] hover:text-[#F2F5F3]'
+              ? 'bg-[#6366F1] text-white'
+              : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
           }`}
         >
           <span>Explore</span>
           <span
             className={`tabular-nums text-[11px] ${
-              tab === 'explore' ? 'text-[#080B0A]/75' : 'text-[#6B7671]'
+              tab === 'explore' ? 'text-white/80' : 'text-[#71717A]'
             }`}
           >
             {exploreCircles.length}
@@ -203,22 +203,22 @@ export function CirclesPage() {
 
       {/* Search Input with inline × clear + Topic Pills */}
       <div className="space-y-2.5 min-w-0">
-        <div className="flex items-center gap-2 rounded-full bg-[#111614] border border-white/[0.08] focus-within:border-[#C5D9A9]/60 px-3.5 min-h-[44px] transition-colors">
-          <Search className="h-4 w-4 text-[#9CA8A2] shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-2 rounded-full bg-[#121215] border border-white/[0.08] border-t-white/[0.12] focus-within:border-[#6366F1]/70 px-3.5 min-h-[44px] transition-colors">
+          <Search className="h-4 w-4 text-[#A1A1AA] shrink-0" aria-hidden="true" />
           <input
             type="search"
             value={queryText}
             onChange={(e) => setQueryText(e.target.value)}
             placeholder="Search circles by name or topic…"
             aria-label="Search circles"
-            className="flex-1 min-w-0 bg-transparent text-sm text-[#F2F5F3] placeholder:text-[#6B7671] focus:outline-none"
+            className="flex-1 min-w-0 bg-transparent text-sm text-[#FAFAFA] placeholder:text-[#71717A] focus:outline-none"
           />
           {queryText && (
             <button
               type="button"
               onClick={() => setQueryText('')}
               aria-label="Clear circle search"
-              className="h-7 w-7 rounded-full flex items-center justify-center text-[#9CA8A2] hover:text-[#F2F5F3] hover:bg-white/[0.07] cursor-pointer shrink-0"
+              className="h-7 w-7 rounded-full flex items-center justify-center text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.07] transition-colors cursor-pointer shrink-0"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -234,10 +234,10 @@ export function CirclesPage() {
                   key={topicName}
                   type="button"
                   onClick={() => setActiveTopic(topicName)}
-                  className={`shrink-0 min-h-[32px] rounded-full px-3 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                  className={`shrink-0 min-h-[32px] rounded-full px-3 py-1 text-xs font-medium active:scale-[0.98] transition duration-150 cursor-pointer ${
                     selected
-                      ? 'bg-[#171D1A] text-[#C5D9A9] border border-[#C5D9A9]/35'
-                      : 'bg-[#111614] text-[#9CA8A2] border border-white/[0.07] hover:text-[#F2F5F3]'
+                      ? 'bg-[#6366F1]/15 text-[#818CF8] border border-[#6366F1]/35'
+                      : 'bg-[#121215] text-[#A1A1AA] border border-white/[0.08] hover:text-[#FAFAFA]'
                   }`}
                 >
                   {topicName}
@@ -277,12 +277,12 @@ export function CirclesPage() {
         </div>
       ) : displayedCircles.length === 0 ? (
         <Card className="p-6 text-center space-y-2.5">
-          <p className="text-sm font-medium text-[#F2F5F3]">
+          <p className="text-sm font-medium text-[#FAFAFA]">
             {tab === 'my'
               ? 'You have not joined any circles yet'
               : 'No additional circles match your filter'}
           </p>
-          <p className="text-xs text-[#9CA8A2] max-w-[44ch] mx-auto">
+          <p className="text-xs text-[#A1A1AA] max-w-[44ch] mx-auto">
             {tab === 'my'
               ? 'Switch to Explore to join a peer study group, or create your own circle.'
               : 'Try clearing your search or launching a new topic circle.'}
@@ -315,25 +315,25 @@ export function CirclesPage() {
                 <Card className="p-4 h-full flex flex-col justify-between gap-4">
                   <div className="space-y-2.5 min-w-0">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center rounded-full bg-[#171D1A] border border-white/[0.08] px-2.5 py-0.5 text-[11px] font-medium text-[#C5D9A9] truncate">
+                      <span className="inline-flex items-center rounded-full bg-[#18181B] border border-white/[0.08] px-2.5 py-0.5 text-[11px] font-medium text-[#818CF8] truncate">
                         {circle.topic}
                       </span>
-                      <span className="inline-flex items-center gap-1 text-xs text-[#9CA8A2] tabular-nums shrink-0">
-                        <Users className="h-3.5 w-3.5 text-[#6B7671]" aria-hidden="true" />
+                      <span className="inline-flex items-center gap-1 text-xs text-[#A1A1AA] tabular-nums shrink-0">
+                        <Users className="h-3.5 w-3.5 text-[#71717A]" aria-hidden="true" />
                         <span>{circle.memberCount}</span>
                       </span>
                     </div>
 
-                    <h2 className="text-base font-semibold text-[#F2F5F3] truncate">
+                    <h2 className="text-base font-semibold tracking-tight text-[#FAFAFA] truncate">
                       {circle.name}
                     </h2>
 
-                    <p className="text-xs text-[#9CA8A2] leading-relaxed line-clamp-2">
+                    <p className="text-xs text-[#A1A1AA] leading-relaxed line-clamp-2">
                       {circle.description}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/[0.06] flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <Button
                         size="sm"
@@ -359,7 +359,7 @@ export function CirclesPage() {
                         type="button"
                         disabled={isBusy}
                         onClick={() => handleLeave(circle)}
-                        className="text-xs font-medium text-[#9CA8A2] hover:text-[#F87171] px-2 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                        className="text-xs font-medium text-[#A1A1AA] hover:text-[#F87171] px-2 py-1.5 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                       >
                         {isBusy ? 'Leaving…' : 'Leave'}
                       </button>
@@ -396,10 +396,10 @@ export function CirclesPage() {
       >
         {detailCircle && (
           <div className="space-y-4">
-            <p className="text-sm text-[#F2F5F3]/90 leading-relaxed">
+            <p className="text-sm text-[#FAFAFA]/90 leading-relaxed">
               {detailCircle.description}
             </p>
-            <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/[0.07]">
+            <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/[0.08]">
               {detailCircle.isMember ? (
                 <>
                   <Button
@@ -470,11 +470,11 @@ export function CirclesPage() {
             <div className="flex items-center justify-between">
               <label
                 htmlFor="circle-description"
-                className="text-xs font-semibold tracking-wide text-[#9CA8A2]"
+                className="text-xs font-semibold tracking-wide text-[#A1A1AA]"
               >
                 Description
               </label>
-              <span className="text-xs text-[#6B7671] tabular-nums">
+              <span className="text-xs text-[#71717A] tabular-nums">
                 {newDescription.length}/360
               </span>
             </div>
@@ -487,7 +487,7 @@ export function CirclesPage() {
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
               placeholder="What members trade, review, or practice together."
-              className="studio-input w-full rounded-xl bg-[#080B0A] border border-white/[0.09] focus:border-[#C5D9A9]/70 px-3.5 py-2.5 text-sm text-[#F2F5F3] placeholder:text-[#6B7671] resize-none"
+              className="studio-input w-full rounded-xl bg-[#09090B] border border-white/[0.08] focus:border-[#6366F1]/80 px-3.5 py-2.5 text-sm text-[#FAFAFA] placeholder:text-[#71717A] resize-none transition-colors"
             />
           </div>
 
