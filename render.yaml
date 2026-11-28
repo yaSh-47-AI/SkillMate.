@@ -1,0 +1,29 @@
+databases:
+  - name: skillmate-db
+    databaseName: skillmate_v2
+    user: skillmate
+    plan: free
+
+services:
+  - type: web
+    name: skillmate-v2
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm run db:setup && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_SSL
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: skillmate-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: CLIENT_ORIGIN
+        sync: false
