@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   NavLink,
   Outlet,
@@ -10,6 +10,7 @@ import {
   AlertCircle,
   ArrowLeft,
   ChevronRight,
+  ChevronsUpDown,
   Compass,
   Home,
   LogOut,
@@ -44,6 +45,42 @@ export function AppShell() {
 
   const [sheetOpen, setSheetOpen] = useState(false);
   const [sheetView, setSheetView] = useState('menu'); // 'menu' | 'new-dm' | 'create-circle'
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const profileMenuContainerRef = useRef(null);
+
+  // Close profile popover on route change
+  useEffect(() => {
+    setProfileMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  // Outside click + Escape dismiss for profile popover
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+
+    const handlePointerDown = (event) => {
+      if (
+        profileMenuContainerRef.current &&
+        !profileMenuContainerRef.current.contains(event.target)
+      ) {
+        setProfileMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setProfileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [profileMenuOpen]);
 
   // Quick Create Circle state
   const [circleName, setCircleName] = useState('');
@@ -183,24 +220,60 @@ export function AppShell() {
               )}
             </NavLink>
           ))}
-          <NavLink
-            to="/profile"
-            className={({ isActive }) =>
-              `flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors duration-150 ${
-                isActive
-                  ? 'bg-[#6366F1]/14 text-[#818CF8]'
-                  : 'text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-white/[0.05]'
-              }`
-            }
-          >
-            <User className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
-            <span>Profile</span>
-          </NavLink>
         </nav>
 
-        <div className="p-3 border-t border-white/[0.08]">
-          <div className="flex items-center gap-3 p-2 rounded-xl bg-[#09090B]/70 border border-white/[0.07]">
-            <Avatar name={user?.fullName} src={user?.avatarUrl} online size="sm" />
+        <div ref={profileMenuContainerRef} className="relative p-3 border-t border-white/[0.08] overflow-visible">
+          {/* Profile Popover Menu */}
+          {profileMenuOpen && (
+            <div
+              role="menu"
+              className="absolute bottom-full mb-2 left-3 right-3 z-50 rounded-xl bg-[#18181B] border border-white/10 shadow-2xl p-1.5"
+            >
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setProfileMenuOpen(false);
+                  navigate('/profile');
+                }}
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[#FAFAFA] hover:bg-white/[0.06] focus-visible:bg-white/[0.06] transition-colors cursor-pointer text-left"
+              >
+                <User className="h-4 w-4 text-[#A1A1AA] shrink-0" aria-hidden="true" />
+                <span>Profile</span>
+              </button>
+              <div className="border-t border-white/10 my-1" />
+              <button
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setProfileMenuOpen(false);
+                  logout();
+                }}
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-[#F87171] hover:bg-rose-500/10 focus-visible:bg-rose-500/10 transition-colors cursor-pointer text-left"
+              >
+                <LogOut className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Log out</span>
+              </button>
+            </div>
+          )}
+
+          {/* Profile Trigger Card */}
+          <button
+            type="button"
+            aria-haspopup="menu"
+            aria-expanded={profileMenuOpen}
+            onClick={() => setProfileMenuOpen((prev) => !prev)}
+            className={`w-full flex items-center gap-3 p-2.5 rounded-xl border transition duration-150 text-left cursor-pointer active:scale-[0.99] ${
+              profileMenuOpen
+                ? 'bg-[#1C1C22] border-white/20'
+                : 'bg-[#141418] border-white/10 hover:border-white/20 hover:bg-[#1C1C22]'
+            }`}
+          >
+            <div className="relative shrink-0">
+              <div className="ring-2 ring-[#6366F1]/30 rounded-full">
+                <Avatar name={user?.fullName} src={user?.avatarUrl} online size="sm" />
+              </div>
+            </div>
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-[#FAFAFA] truncate">
                 {user?.fullName}
@@ -209,16 +282,11 @@ export function AppShell() {
                 {user?.college || user?.city || 'Student'}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={logout}
-              title="Sign out"
-              aria-label="Sign out"
-              className="h-8 w-8 rounded-lg flex items-center justify-center text-[#A1A1AA] hover:text-[#F87171] hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
-            >
-              <LogOut className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </div>
+            <ChevronsUpDown
+              className="h-4 w-4 text-[#71717A] shrink-0"
+              aria-hidden="true"
+            />
+          </button>
         </div>
       </aside>
 
