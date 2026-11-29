@@ -1,8 +1,14 @@
+import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
+import { OAuth2Client } from 'google-auth-library';
 import { z } from 'zod';
 import { query } from '../config/db.js';
 import { AppError, asyncHandler } from '../utils/errors.js';
 import { signAuthToken } from '../utils/jwt.js';
+
+const GOOGLE_CLIENT_ID =
+  '624064954648-31038k3ra16c4544m00lusr9m1nqjh8f.apps.googleusercontent.com';
+const googleClient = new OAuth2Client(GOOGLE_CLIENT_ID);
 import {
   assertUsernameAvailable,
   formatUserRow,
@@ -45,6 +51,13 @@ const loginSchema = z.object({
   password: z
     .string({ required_error: 'Password is required' })
     .min(1, 'Password is required'),
+});
+
+const googleAuthSchema = z.object({
+  idToken: z
+    .string({ required_error: 'idToken is required' })
+    .trim()
+    .min(1, 'idToken is required'),
 });
 
 export const signup = asyncHandler(async (req, res) => {
@@ -121,6 +134,107 @@ export const login = asyncHandler(async (req, res) => {
   const token = signAuthToken(user);
 
   res.json({
+    token,
+    user,
+  });
+});
+
+export const googleAuth = asyncHandler(async (req, res) => {
+  const { idToken } = googleAuthSchema.parse(req.body);
+
+  let payload;
+  try {
+    const ticket = await googleClient.verifyIdToken({
+      idToken,
+      audience: GOOGLE_CLIENT_ID,
+    });
+    payload = ticket.getPayload();
+  } catch {
+    throw new AppError(
+      'Invalid or expired Google token.',
+      401,
+      'INVALID_GOOGLE_TOKEN'
+    );
+  }
+
+  if (!payload?.email) {
+    throw new AppError(
+      'Google account did not provide an email address.',
+      400,
+      'GOOGLE_EMAIL_MISSING'
+    );
+  }
+
+  if (payload.email_verified === false) {
+    throw new AppError(
+      'Google account email is not verified.',
+      401,
+      'GOOGLE_EMAIL_UNVERIFIED'
+    );
+  }
+
+  const normalizedEmail = payload.email.trim().toLowerCase();
+  const emailPrefix = normalizedEmail.split('@')[0] || 'student';
+  const displayName = (payload.name || emailPrefix).trim().slice(0, 120);
+  const avatarUrl = payload.picture || null;
+
+  const existing = await query(
+    `SELECT id, email, username, full_name, college, city, bio, avatar_url,
+            is_verified, onboarding_completed, is_online, last_seen_at, created_at
+     FROM users
+     WHERE LOWER(email) = $1`,
+    [normalizedEmail]
+  );
+
+  if (existing.rowCount > 0) {
+    const row = existing.rows[0];
+    const updatedRes = await query(
+      `UPDATE users
+       SET is_online = TRUE,
+           last_seen_at = NOW(),
+           avatar_url = COALESCE(avatar_url, $2)
+       WHERE id = $1
+       RETURNING id, email, username, full_name, college, city, bio, avatar_url,
+                 is_verified, onboarding_completed, is_online, last_seen_at, created_at`,
+      [row.id, avatarUrl]
+    );
+
+    const { skillsHave, skillsWant } = await getUserSkills(row.id);
+    const user = formatUserRow(updatedRes.rows[0], skillsHave, skillsWant);
+    const token = signAuthToken(user);
+
+    return res.json({
+      token,
+      user,
+    });
+  }
+
+  const autoUsername = await generateUniqueUsername({ query }, emailPrefix);
+  const randomPassword = crypto.randomBytes(32).toString('hex');
+  const passwordHash = await bcrypt.hash(randomPassword, 12);
+
+  const inserted = await query(
+    `INSERT INTO users (
+       email, username, password_hash, full_name, avatar_url,
+       is_verified, is_online, last_seen_at
+     )
+     VALUES ($1, $2, $3, $4, $5, $6, TRUE, NOW())
+     RETURNING id, email, username, full_name, college, city, bio, avatar_url,
+               is_verified, onboarding_completed, is_online, last_seen_at, created_at`,
+    [
+      normalizedEmail,
+      autoUsername,
+      passwordHash,
+      displayName,
+      avatarUrl,
+      Boolean(payload.email_verified),
+    ]
+  );
+
+  const user = formatUserRow(inserted.rows[0], [], []);
+  const token = signAuthToken(user);
+
+  return res.json({
     token,
     user,
   });
