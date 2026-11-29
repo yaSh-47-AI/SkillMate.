@@ -104,4 +104,50 @@ export const studioApi = {
       method: 'POST',
     });
   },
+
+  getFeed({ filter = 'all', sort = 'new', tag = '' } = {}) {
+    const params = new URLSearchParams();
+    if (filter) params.set('filter', filter);
+    if (sort) params.set('sort', sort);
+    if (tag.trim()) params.set('tag', tag.trim());
+    const qs = params.toString();
+    return apiRequest(`/feed${qs ? `?${qs}` : ''}`);
+  },
+
+  createPost(formData) {
+    return apiRequest('/feed', {
+      method: 'POST',
+      body: formData,
+    });
+  },
+
+  votePost(postId, vote) {
+    return apiRequest(`/feed/${postId}/vote`, {
+      method: 'POST',
+      body: { vote },
+    });
+  },
+
+  savePost(postId) {
+    return apiRequest(`/feed/${postId}/save`, {
+      method: 'POST',
+    });
+  },
+
+  getPostComments(postId) {
+    return apiRequest(`/feed/${postId}/comments`);
+  },
+
+  addPostComment(postId, content) {
+    return apiRequest(`/feed/${postId}/comments`, {
+      method: 'POST',
+      body: { content },
+    });
+  },
+
+  deletePost(postId) {
+    return apiRequest(`/feed/${postId}`, {
+      method: 'DELETE',
+    });
+  },
 };

@@ -5,6 +5,7 @@ import { AppShell } from './components/layout/AppShell.jsx';
 import { AuthPage } from './pages/AuthPage.jsx';
 import { OnboardingPage } from './pages/OnboardingPage.jsx';
 import { HomePage } from './pages/HomePage.jsx';
+import { FeedPage } from './pages/FeedPage.jsx';
 import { DiscoverPage } from './pages/DiscoverPage.jsx';
 import { CirclesPage } from './pages/CirclesPage.jsx';
 import { MessagesPage } from './pages/MessagesPage.jsx';
@@ -72,6 +73,7 @@ export function App() {
               }
             >
               <Route index element={<HomePage />} />
+              <Route path="/feed" element={<FeedPage />} />
               <Route path="/discover" element={<DiscoverPage />} />
               <Route path="/circles" element={<CirclesPage />} />
               <Route path="/messages" element={<MessagesPage />} />

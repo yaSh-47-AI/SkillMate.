@@ -12,10 +12,10 @@ import {
   ChevronRight,
   ChevronsUpDown,
   Compass,
+  Flame,
   Home,
   LogOut,
   MessageSquare,
-  Plus,
   Sparkles,
   User,
   Users,
@@ -31,6 +31,7 @@ import { NewChatPicker } from '../ui/NewChatPicker.jsx';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/feed', label: 'Feed', icon: Flame },
   { to: '/discover', label: 'Discover', icon: Compass },
   { to: '/circles', label: 'Circles', icon: Users },
   { to: '/messages', label: 'Messages', icon: MessageSquare },
@@ -184,18 +185,7 @@ export function AppShell() {
           </span>
         </div>
 
-        <div className="p-3">
-          <button
-            type="button"
-            onClick={openQuickSheet}
-            className="w-full min-h-[44px] rounded-full bg-[#6366F1] text-white hover:bg-[#4F46E5] active:scale-[0.98] transition duration-150 font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Plus className="h-4 w-4" aria-hidden="true" />
-            <span>Quick Action</span>
-          </button>
-        </div>
-
-        <nav aria-label="Primary" className="flex-1 px-3 py-2 space-y-1">
+        <nav aria-label="Primary" className="flex-1 px-3 py-3 space-y-1">
           {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
             <NavLink
               key={to}
@@ -336,39 +326,11 @@ export function AppShell() {
           className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-[#09090B]/80 backdrop-blur-xl border-t border-white/10 pb-[env(safe-area-inset-bottom)]"
         >
           <div className="grid grid-cols-5 items-center h-16 px-1">
-            {NAV_ITEMS.slice(0, 2).map(({ to, label, icon: Icon, end }) => (
+            {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
-                className={({ isActive }) =>
-                  `flex flex-col items-center justify-center gap-1 min-w-0 py-1.5 rounded-xl transition-colors duration-150 ${
-                    isActive
-                      ? 'text-[#818CF8]'
-                      : 'text-[#A1A1AA] hover:text-[#FAFAFA]'
-                  }`
-                }
-              >
-                <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
-                <span className="text-[11px] font-medium truncate">{label}</span>
-              </NavLink>
-            ))}
-
-            <div className="flex items-center justify-center">
-              <button
-                type="button"
-                onClick={openQuickSheet}
-                aria-label="Open quick actions"
-                className="h-11 w-11 rounded-full bg-[#6366F1] text-white hover:bg-[#4F46E5] active:scale-95 transition duration-150 flex items-center justify-center cursor-pointer border border-white/15"
-              >
-                <Plus className="h-5 w-5 stroke-[2.4]" aria-hidden="true" />
-              </button>
-            </div>
-
-            {NAV_ITEMS.slice(2).map(({ to, label, icon: Icon }) => (
-              <NavLink
-                key={to}
-                to={to}
                 className={({ isActive }) =>
                   `relative flex flex-col items-center justify-center gap-1 min-w-0 py-1.5 rounded-xl transition-colors duration-150 ${
                     isActive

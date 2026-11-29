@@ -17,6 +17,7 @@ import discoverRoutes from './routes/discoverRoutes.js';
 import connectionRoutes from './routes/connectionRoutes.js';
 import circleRoutes from './routes/circleRoutes.js';
 import conversationRoutes from './routes/conversationRoutes.js';
+import feedRoutes from './routes/feed.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -51,6 +52,7 @@ export function createApp() {
   app.use('/api/connections', connectionRoutes);
   app.use('/api/circles', circleRoutes);
   app.use('/api/conversations', conversationRoutes);
+  app.use('/api/feed', feedRoutes);
 
   // Serve built Vite SPA in production when client/dist exists (Render single-service ready)
   const clientDistPath = path.resolve(__dirname, '../../client/dist');
