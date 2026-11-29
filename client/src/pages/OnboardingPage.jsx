@@ -12,6 +12,7 @@ export function OnboardingPage() {
   const { user, completeOnboarding } = useAuth();
   const navigate = useNavigate();
 
+  const [username, setUsername] = useState(user?.username || '');
   const [college, setCollege] = useState(user?.college || '');
   const [city, setCity] = useState(user?.city || '');
   const [bio, setBio] = useState(user?.bio || '');
@@ -52,9 +53,18 @@ export function OnboardingPage() {
       return;
     }
 
+    const cleanUsername = username.trim().toLowerCase();
+    if (cleanUsername && !/^[a-z0-9_]{3,24}$/.test(cleanUsername)) {
+      setErrorMessage(
+        'Username must be 3–24 characters using only lowercase letters, numbers, and underscores.'
+      );
+      return;
+    }
+
     setSubmitting(true);
     try {
       await completeOnboarding({
+        ...(cleanUsername ? { username: cleanUsername } : {}),
         college,
         city,
         bio,
@@ -105,6 +115,21 @@ export function OnboardingPage() {
 
         <Card className="p-5 sm:p-6">
           <form onSubmit={handleSubmit} className="space-y-6">
+            <Input
+              id="onboarding-username"
+              name="username"
+              label="Username"
+              hint="3–24 chars: lowercase letters, numbers, underscores"
+              placeholder="maya_lin"
+              spellCheck={false}
+              minLength={3}
+              maxLength={24}
+              value={username}
+              onChange={(e) =>
+                setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))
+              }
+            />
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <Input
                 id="college"

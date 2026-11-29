@@ -12,6 +12,7 @@ export function AuthPage() {
 
   const [mode, setMode] = useState('login');
   const [fullName, setFullName] = useState('');
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -30,8 +31,22 @@ export function AuthPage() {
     setSubmitting(true);
 
     try {
+      const cleanUsername = username.trim().toLowerCase();
+      if (isSignup && cleanUsername && !/^[a-z0-9_]{3,24}$/.test(cleanUsername)) {
+        setErrorMessage(
+          'Username must be 3–24 characters using only lowercase letters, numbers, and underscores.'
+        );
+        setSubmitting(false);
+        return;
+      }
+
       const user = isSignup
-        ? await signup({ fullName, email, password })
+        ? await signup({
+            fullName,
+            ...(cleanUsername ? { username: cleanUsername } : {}),
+            email,
+            password,
+          })
         : await login({ email, password });
 
       navigate(user.onboardingCompleted ? '/' : '/onboarding', { replace: true });
@@ -101,19 +116,39 @@ export function AuthPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             {isSignup && (
-              <Input
-                id="fullName"
-                name="fullName"
-                type="text"
-                label="Full name"
-                placeholder="Maya Lin"
-                autoComplete="name"
-                enterKeyHint="next"
-                required
-                minLength={2}
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-              />
+              <>
+                <Input
+                  id="fullName"
+                  name="fullName"
+                  type="text"
+                  label="Full name"
+                  placeholder="Maya Lin"
+                  autoComplete="name"
+                  enterKeyHint="next"
+                  required
+                  minLength={2}
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                />
+                <Input
+                  id="username"
+                  name="username"
+                  type="text"
+                  label="Username"
+                  hint="3–24 chars: lowercase letters, numbers, underscores"
+                  placeholder="maya_lin"
+                  autoComplete="off"
+                  spellCheck={false}
+                  enterKeyHint="next"
+                  required
+                  minLength={3}
+                  maxLength={24}
+                  value={username}
+                  onChange={(e) =>
+                    setUsername(e.target.value.toLowerCase().replace(/[^a-z0-9_]/g, ''))
+                  }
+                />
+              </>
             )}
 
             <Input

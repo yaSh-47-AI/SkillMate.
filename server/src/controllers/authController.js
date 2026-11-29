@@ -3,7 +3,17 @@ import { z } from 'zod';
 import { query } from '../config/db.js';
 import { AppError, asyncHandler } from '../utils/errors.js';
 import { signAuthToken } from '../utils/jwt.js';
-import { formatUserRow, getUserProfileById, getUserSkills } from '../services/userService.js';
+import {
+  assertUsernameAvailable,
+  formatUserRow,
+  getUserProfileById,
+  getUserSkills,
+} from '../services/userService.js';
+import {
+  USERNAME_REGEX,
+  USERNAME_RULE_MESSAGE,
+  generateUniqueUsername,
+} from '../utils/username.js';
 
 const signupSchema = z.object({
   fullName: z
@@ -11,6 +21,11 @@ const signupSchema = z.object({
     .trim()
     .min(2, 'Full name must be at least 2 characters')
     .max(120, 'Full name must be under 120 characters'),
+  username: z
+    .string()
+    .trim()
+    .regex(USERNAME_REGEX, USERNAME_RULE_MESSAGE)
+    .optional(),
   email: z
     .string({ required_error: 'Email is required' })
     .trim()
@@ -33,7 +48,7 @@ const loginSchema = z.object({
 });
 
 export const signup = asyncHandler(async (req, res) => {
-  const { fullName, email, password } = signupSchema.parse(req.body);
+  const { fullName, username, email, password } = signupSchema.parse(req.body);
   const normalizedEmail = email.toLowerCase();
 
   const existing = await query(`SELECT id FROM users WHERE LOWER(email) = $1`, [
@@ -48,14 +63,22 @@ export const signup = asyncHandler(async (req, res) => {
     );
   }
 
+  let finalUsername;
+  if (username !== undefined) {
+    finalUsername = username.toLowerCase();
+    await assertUsernameAvailable({ query }, finalUsername);
+  } else {
+    finalUsername = await generateUniqueUsername({ query }, fullName);
+  }
+
   const passwordHash = await bcrypt.hash(password, 12);
 
   const inserted = await query(
-    `INSERT INTO users (email, password_hash, full_name, is_online, last_seen_at)
-     VALUES ($1, $2, $3, TRUE, NOW())
-     RETURNING id, email, full_name, college, city, bio, avatar_url,
+    `INSERT INTO users (email, username, password_hash, full_name, is_online, last_seen_at)
+     VALUES ($1, $2, $3, $4, TRUE, NOW())
+     RETURNING id, email, username, full_name, college, city, bio, avatar_url,
                is_verified, onboarding_completed, is_online, last_seen_at, created_at`,
-    [normalizedEmail, passwordHash, fullName]
+    [normalizedEmail, finalUsername, passwordHash, fullName]
   );
 
   const user = formatUserRow(inserted.rows[0], [], []);
@@ -72,7 +95,7 @@ export const login = asyncHandler(async (req, res) => {
   const normalizedEmail = email.toLowerCase();
 
   const found = await query(
-    `SELECT id, email, password_hash, full_name, college, city, bio, avatar_url,
+    `SELECT id, email, username, password_hash, full_name, college, city, bio, avatar_url,
             is_verified, onboarding_completed, is_online, last_seen_at, created_at
      FROM users
      WHERE LOWER(email) = $1`,

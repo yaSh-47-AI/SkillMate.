@@ -18,6 +18,8 @@ import connectionRoutes from './routes/connectionRoutes.js';
 import circleRoutes from './routes/circleRoutes.js';
 import conversationRoutes from './routes/conversationRoutes.js';
 import feedRoutes from './routes/feed.js';
+import { requireAuth } from './middleware/auth.js';
+import { getMyProfile, patchMyProfile } from './controllers/userController.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -46,6 +48,8 @@ export function createApp() {
   app.use('/api', apiLimiter);
   app.use('/api/auth', authRoutes);
   app.use('/api/users', userRoutes);
+  app.get('/api/profile', requireAuth, getMyProfile);
+  app.put('/api/profile', requireAuth, patchMyProfile);
   app.use('/api/skills', skillRoutes);
   app.use('/api/dashboard', dashboardRoutes);
   app.use('/api/discover', discoverRoutes);

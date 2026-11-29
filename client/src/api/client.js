@@ -69,7 +69,10 @@ export async function apiRequest(path, options = {}) {
   }
 
   if (!response.ok) {
-    const message = payload?.error || `Request failed (${response.status})`;
+    const message =
+      payload?.details?.[0]?.message ||
+      payload?.error ||
+      `Request failed (${response.status})`;
     throw new ApiError(message, response.status, payload?.code, payload?.details);
   }
 

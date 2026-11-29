@@ -60,9 +60,19 @@ export const studioApi = {
   },
 
   updateMyProfile(payload) {
-    return apiRequest('/users/me', {
-      method: 'PATCH',
+    return apiRequest('/profile', {
+      method: 'PUT',
       body: payload,
+    });
+  },
+
+  getUserProfile(username) {
+    return apiRequest(`/users/${encodeURIComponent(username)}`);
+  },
+
+  toggleFollow(userId) {
+    return apiRequest(`/users/${userId}/follow`, {
+      method: 'POST',
     });
   },
 

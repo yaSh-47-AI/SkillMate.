@@ -1,8 +1,9 @@
 import { pool } from '../config/db.js';
+import { deriveUsernameBase } from '../utils/username.js';
 
 /**
- * Idempotently creates the Feed feature tables and indexes on server boot.
- * Safe to run repeatedly; does not modify existing tables or triggers.
+ * Idempotently creates the Feed, Username, and Follow tables/indexes on server boot.
+ * Safe to run repeatedly; does not break existing tables or triggers.
  */
 export async function ensureFeedTables() {
   await pool.query(`
@@ -54,5 +55,57 @@ export async function ensureFeedTables() {
 
     CREATE INDEX IF NOT EXISTS idx_post_saves_user_id
       ON post_saves (user_id, created_at DESC);
+
+    ALTER TABLE users
+      ADD COLUMN IF NOT EXISTS username VARCHAR(30);
+
+    CREATE TABLE IF NOT EXISTS user_follows (
+      follower_id  UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      following_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      created_at   TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      PRIMARY KEY (follower_id, following_id),
+      CHECK (follower_id <> following_id)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_user_follows_following_id
+      ON user_follows (following_id);
+
+    CREATE INDEX IF NOT EXISTS idx_user_follows_follower_id
+      ON user_follows (follower_id);
+  `);
+
+  // Safely backfill any existing users without a username
+  const usersRes = await pool.query(
+    `SELECT id, full_name, username
+     FROM users
+     ORDER BY created_at ASC`
+  );
+
+  const usedUsernames = new Set(
+    usersRes.rows
+      .map((r) => (r.username ? r.username.trim().toLowerCase() : ''))
+      .filter(Boolean)
+  );
+
+  for (const row of usersRes.rows) {
+    if (row.username && row.username.trim()) continue;
+    const base = deriveUsernameBase(row.full_name);
+    let candidate = base;
+    let suffix = 2;
+    while (usedUsernames.has(candidate)) {
+      candidate = `${base}_${suffix}`.slice(0, 24);
+      suffix += 1;
+    }
+    usedUsernames.add(candidate);
+    await pool.query(`UPDATE users SET username = $2 WHERE id = $1`, [
+      row.id,
+      candidate,
+    ]);
+  }
+
+  await pool.query(`
+    CREATE UNIQUE INDEX IF NOT EXISTS idx_users_username_lower
+      ON users (LOWER(username))
+      WHERE username IS NOT NULL;
   `);
 }

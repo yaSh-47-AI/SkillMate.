@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { query, withTransaction } from '../config/db.js';
 import { requireAuth } from '../middleware/auth.js';
 import { AppError, asyncHandler } from '../utils/errors.js';
+import { formatPostRow } from '../utils/formatPost.js';
 
 const router = Router();
 router.use(requireAuth);
@@ -119,30 +120,6 @@ const commentSchema = z.object({
     .max(2000, 'Comment must be 2000 characters or fewer.'),
 });
 
-function formatPostRow(row) {
-  return {
-    id: row.id,
-    user_id: row.user_id,
-    title: row.title,
-    body: row.body,
-    media_url: row.media_url,
-    media_type: row.media_type,
-    skill_tag: row.skill_tag,
-    created_at: row.created_at,
-    likes_count: Number(row.likes_count || 0),
-    dislikes_count: Number(row.dislikes_count || 0),
-    comments_count: Number(row.comments_count || 0),
-    user_vote: Number(row.user_vote || 0),
-    is_saved: Boolean(row.is_saved),
-    author: {
-      id: row.author_id,
-      fullName: row.author_name,
-      college: row.author_college || '',
-      avatarUrl: row.author_avatar_url || null,
-    },
-  };
-}
-
 /**
  * GET /api/feed?filter=all|saved&sort=new|top&tag=...
  */
@@ -186,13 +163,18 @@ router.get(
         p.created_at,
         u.id AS author_id,
         u.full_name AS author_name,
+        u.username AS author_username,
         u.college AS author_college,
         u.avatar_url AS author_avatar_url,
         COALESCE(v.likes_count, 0) AS likes_count,
         COALESCE(v.dislikes_count, 0) AS dislikes_count,
         COALESCE(c.comments_count, 0) AS comments_count,
         COALESCE(uv.vote, 0) AS user_vote,
-        (ps.post_id IS NOT NULL) AS is_saved
+        (ps.post_id IS NOT NULL) AS is_saved,
+        EXISTS (
+          SELECT 1 FROM user_follows uf
+          WHERE uf.follower_id = $1 AND uf.following_id = p.user_id
+        ) AS author_is_following
       FROM posts p
       JOIN users u ON u.id = p.user_id
       LEFT JOIN (
@@ -281,7 +263,7 @@ router.post(
     );
 
     const userRes = await query(
-      'SELECT id, full_name, college, avatar_url FROM users WHERE id = $1',
+      'SELECT id, full_name, username, college, avatar_url FROM users WHERE id = $1',
       [req.user.id]
     );
     const author = userRes.rows[0];
@@ -295,9 +277,11 @@ router.post(
         comments_count: 0,
         user_vote: 0,
         is_saved: false,
+        author_is_following: false,
         author: {
           id: author.id,
           fullName: author.full_name,
+          username: author.username || '',
           college: author.college || '',
           avatarUrl: author.avatar_url || null,
         },
@@ -428,6 +412,7 @@ router.get(
         c.content,
         c.created_at,
         u.full_name AS author_name,
+        u.username AS author_username,
         u.college AS author_college,
         u.avatar_url AS author_avatar_url
       FROM post_comments c
@@ -448,6 +433,7 @@ router.get(
         author: {
           id: row.user_id,
           fullName: row.author_name,
+          username: row.author_username || '',
           college: row.author_college || '',
           avatarUrl: row.author_avatar_url || null,
         },
@@ -480,7 +466,7 @@ router.post(
     );
 
     const [userRes, countRes] = await Promise.all([
-      query('SELECT full_name, college, avatar_url FROM users WHERE id = $1', [
+      query('SELECT full_name, username, college, avatar_url FROM users WHERE id = $1', [
         req.user.id,
       ]),
       query('SELECT COUNT(*) AS count FROM post_comments WHERE post_id = $1', [
@@ -501,6 +487,7 @@ router.post(
         author: {
           id: req.user.id,
           fullName: author.full_name,
+          username: author.username || '',
           college: author.college || '',
           avatarUrl: author.avatar_url || null,
         },

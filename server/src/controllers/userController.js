@@ -1,10 +1,13 @@
 import { z } from 'zod';
 import { asyncHandler } from '../utils/errors.js';
 import {
+  getPublicProfileByUsername,
   getUserProfileById,
   saveOnboardingProfile,
+  toggleFollowUser,
   updateUserProfile,
 } from '../services/userService.js';
+import { USERNAME_REGEX, USERNAME_RULE_MESSAGE } from '../utils/username.js';
 
 const skillEntrySchema = z.union([
   z.string().trim().min(1).max(80),
@@ -15,6 +18,11 @@ const skillEntrySchema = z.union([
 ]);
 
 const onboardingSchema = z.object({
+  username: z
+    .string()
+    .trim()
+    .regex(USERNAME_REGEX, USERNAME_RULE_MESSAGE)
+    .optional(),
   college: z
     .string({ required_error: 'College or university is required' })
     .trim()
@@ -42,12 +50,24 @@ const onboardingSchema = z.object({
 
 const updateProfileSchema = z.object({
   fullName: z.string().trim().min(2).max(120).optional(),
+  username: z
+    .string()
+    .trim()
+    .regex(USERNAME_REGEX, USERNAME_RULE_MESSAGE)
+    .optional(),
   college: z.string().trim().min(2).max(160).optional(),
   city: z.string().trim().min(2).max(120).optional(),
   bio: z.string().trim().max(280).optional(),
   skillsHave: z.array(skillEntrySchema).min(1).max(10).optional(),
   skillsWant: z.array(skillEntrySchema).min(1).max(10).optional(),
 });
+
+const uuidParamSchema = z.string().uuid('Invalid user id.');
+const usernameParamSchema = z
+  .string()
+  .trim()
+  .min(1, 'Username is required.')
+  .max(30, 'Username is too long.');
 
 export const completeOnboarding = asyncHandler(async (req, res) => {
   const payload = onboardingSchema.parse(req.body);
@@ -64,4 +84,16 @@ export const patchMyProfile = asyncHandler(async (req, res) => {
   const payload = updateProfileSchema.parse(req.body);
   const user = await updateUserProfile(req.user.id, payload);
   res.json({ user });
+});
+
+export const getPublicProfile = asyncHandler(async (req, res) => {
+  const username = usernameParamSchema.parse(req.params.username);
+  const data = await getPublicProfileByUsername(username, req.user.id);
+  res.json(data);
+});
+
+export const toggleFollow = asyncHandler(async (req, res) => {
+  const targetUserId = uuidParamSchema.parse(req.params.id);
+  const result = await toggleFollowUser(req.user.id, targetUserId);
+  res.json(result);
 });
