@@ -186,7 +186,9 @@ export async function getConversationMessages(
   }
 
   const res = await query(
-    `SELECT m.id, m.conversation_id, m.sender_id, m.body, m.created_at, m.edited_at,
+    `SELECT m.id, m.conversation_id, m.sender_id,
+            COALESCE(NULLIF(m.content, ''), m.body) AS body,
+            m.created_at, m.edited_at,
             u.full_name AS sender_name, u.avatar_url AS sender_avatar
      FROM messages m
      LEFT JOIN users u ON u.id = m.sender_id
@@ -229,13 +231,14 @@ export async function createMessage(conversationId, userId, rawBody) {
   }
 
   return withTransaction(async (client) => {
-    await assertParticipant(conversationId, userId, client);
+    const conv = await assertParticipant(conversationId, userId, client);
+    const dmRoomId = conv.type === 'dm' ? conversationId : null;
 
     const insertedRes = await client.query(
-      `INSERT INTO messages (conversation_id, sender_id, body)
-       VALUES ($1, $2, $3)
+      `INSERT INTO messages (conversation_id, dm_room_id, sender_id, body, content)
+       VALUES ($1, $2, $3, $4, $4)
        RETURNING id, conversation_id, sender_id, body, created_at, edited_at`,
-      [conversationId, userId, cleanBody]
+      [conversationId, dmRoomId, userId, cleanBody]
     );
     const msgRow = insertedRes.rows[0];
 

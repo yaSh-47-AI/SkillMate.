@@ -8,6 +8,25 @@ import {
   getUserConversationIds,
   markConversationRead,
 } from '../services/messageService.js';
+import {
+  resolveChannelAccess,
+  resolveServerMembership,
+} from '../middleware/permissions.js';
+import { getUserServerIds } from '../services/serverService.js';
+import { assertThreadAccess } from '../services/threadService.js';
+import {
+  createRichMessage,
+  processDueBookmarkReminders,
+} from '../services/chatRichService.js';
+import {
+  getVoiceRoomParticipants,
+  joinVoiceRoom,
+  leaveAllVoiceRooms,
+  leaveVoiceRoom,
+  setStageHandRaised,
+  setStageSpeakerState,
+  updateVoiceMuteState,
+} from './voiceState.js';
 
 function extractSocketToken(socket) {
   if (socket.handshake.auth?.token) {
@@ -31,6 +50,16 @@ export function attachSocketServer(httpServer) {
   // Track active socket IDs per user so presence stays online across multiple tabs
   const activeSocketsByUser = new Map();
 
+  // Periodic bookmark reminder checker (every 60 seconds)
+  const reminderTimer = setInterval(() => {
+    processDueBookmarkReminders(io).catch((err) => {
+      console.error('[Socket.io] Bookmark reminder check error:', err.message);
+    });
+  }, 60_000);
+  if (typeof reminderTimer.unref === 'function') {
+    reminderTimer.unref();
+  }
+
   io.use(async (socket, next) => {
     try {
       const token = extractSocketToken(socket);
@@ -39,7 +68,7 @@ export function attachSocketServer(httpServer) {
       }
       const payload = verifyAuthToken(token);
       const userRes = await query(
-        `SELECT id, full_name FROM users WHERE id = $1`,
+        `SELECT id, full_name, username, avatar_url FROM users WHERE id = $1`,
         [payload.sub]
       );
       if (userRes.rowCount === 0) {
@@ -48,6 +77,8 @@ export function attachSocketServer(httpServer) {
       socket.user = {
         id: userRes.rows[0].id,
         fullName: userRes.rows[0].full_name,
+        username: userRes.rows[0].username || '',
+        avatarUrl: userRes.rows[0].avatar_url || null,
       };
       return next();
     } catch {
@@ -69,9 +100,15 @@ export function attachSocketServer(httpServer) {
     socket.join(`user:${userId}`);
 
     try {
-      const convIds = await getUserConversationIds(userId);
+      const [convIds, serverIds] = await Promise.all([
+        getUserConversationIds(userId),
+        getUserServerIds(userId),
+      ]);
       for (const convId of convIds) {
         socket.join(`conversation:${convId}`);
+      }
+      for (const serverId of serverIds) {
+        socket.join(`server:${serverId}`);
       }
 
       if (wasOffline) {
@@ -84,6 +121,10 @@ export function attachSocketServer(httpServer) {
     } catch (err) {
       console.error('[Socket.io] Init room/presence error:', err.message);
     }
+
+    // -------------------------------------------------------------------------
+    // Legacy DM & Circle Conversation Events (kept 100% intact)
+    // -------------------------------------------------------------------------
 
     socket.on('conversation:join', async ({ conversationId } = {}, ack) => {
       try {
@@ -160,12 +201,347 @@ export function attachSocketServer(httpServer) {
       }
     });
 
+    // -------------------------------------------------------------------------
+    // Discord-Grade Server, Channel, Thread & Rich Messaging Events
+    // -------------------------------------------------------------------------
+
+    socket.on('server:join', async ({ serverId } = {}, ack) => {
+      try {
+        if (!serverId) throw new Error('serverId required');
+        const access = await resolveServerMembership(userId, serverId);
+        if (!access.isMember && !access.server.is_discoverable) {
+          throw new Error('Server access denied');
+        }
+        socket.join(`server:${serverId}`);
+        ack?.({ ok: true });
+      } catch (err) {
+        ack?.({ ok: false, error: err.message });
+      }
+    });
+
+    socket.on('server:leave', ({ serverId } = {}, ack) => {
+      if (serverId) socket.leave(`server:${serverId}`);
+      ack?.({ ok: true });
+    });
+
+    socket.on('channel:join', async ({ channelId } = {}, ack) => {
+      try {
+        if (!channelId) throw new Error('channelId required');
+        const access = await resolveChannelAccess(userId, channelId);
+        socket.join(`channel:${channelId}`);
+        socket.join(`server:${access.channel.server_id}`);
+        ack?.({
+          ok: true,
+          voiceParticipants: getVoiceRoomParticipants(channelId),
+        });
+      } catch (err) {
+        ack?.({ ok: false, error: err.message });
+      }
+    });
+
+    socket.on('channel:leave', ({ channelId } = {}, ack) => {
+      if (channelId) socket.leave(`channel:${channelId}`);
+      ack?.({ ok: true });
+    });
+
+    socket.on('thread:join', async ({ threadId } = {}, ack) => {
+      try {
+        if (!threadId) throw new Error('threadId required');
+        await assertThreadAccess(userId, threadId);
+        socket.join(`thread:${threadId}`);
+        ack?.({ ok: true });
+      } catch (err) {
+        ack?.({ ok: false, error: err.message });
+      }
+    });
+
+    socket.on('thread:leave', ({ threadId } = {}, ack) => {
+      if (threadId) socket.leave(`thread:${threadId}`);
+      ack?.({ ok: true });
+    });
+
+    socket.on(
+      'channel:message:send',
+      async (
+        {
+          channelId,
+          content,
+          isTts = false,
+          suppressEmbeds = false,
+          attachments = [],
+          stickerId = null,
+        } = {},
+        ack
+      ) => {
+        try {
+          if (!channelId) throw new Error('channelId required');
+          const outcome = await createRichMessage(userId, {
+            channelId,
+            content,
+            isTts,
+            suppressEmbeds,
+            attachments,
+            stickerId,
+          });
+          socket.join(`channel:${channelId}`);
+          io.to(`channel:${channelId}`).emit('channel:message:new', {
+            message: outcome.message,
+          });
+          for (const cpMsg of outcome.crossPosted) {
+            io.to(`channel:${cpMsg.channelId}`).emit('channel:message:new', {
+              message: cpMsg,
+            });
+          }
+          ack?.({ ok: true, message: outcome.message });
+        } catch (err) {
+          ack?.({ ok: false, error: err.message, code: err.code });
+        }
+      }
+    );
+
+    socket.on(
+      'thread:message:send',
+      async (
+        {
+          threadId,
+          content,
+          isTts = false,
+          suppressEmbeds = false,
+          attachments = [],
+          stickerId = null,
+        } = {},
+        ack
+      ) => {
+        try {
+          if (!threadId) throw new Error('threadId required');
+          const outcome = await createRichMessage(userId, {
+            threadId,
+            content,
+            isTts,
+            suppressEmbeds,
+            attachments,
+            stickerId,
+          });
+          socket.join(`thread:${threadId}`);
+          io.to(`thread:${threadId}`).emit('thread:message:new', {
+            message: outcome.message,
+          });
+          ack?.({ ok: true, message: outcome.message });
+        } catch (err) {
+          ack?.({ ok: false, error: err.message, code: err.code });
+        }
+      }
+    );
+
+    socket.on('channel:typing:start', async ({ channelId } = {}) => {
+      if (!channelId) return;
+      try {
+        await resolveChannelAccess(userId, channelId);
+        socket.to(`channel:${channelId}`).emit('channel:typing:update', {
+          channelId,
+          userId,
+          fullName: socket.user.fullName,
+          isTyping: true,
+        });
+      } catch {
+        // Ignore unauthorized pings
+      }
+    });
+
+    socket.on('channel:typing:stop', async ({ channelId } = {}) => {
+      if (!channelId) return;
+      try {
+        await resolveChannelAccess(userId, channelId);
+        socket.to(`channel:${channelId}`).emit('channel:typing:update', {
+          channelId,
+          userId,
+          fullName: socket.user.fullName,
+          isTyping: false,
+        });
+      } catch {
+        // Ignore unauthorized pings
+      }
+    });
+
+    socket.on('thread:typing:start', async ({ threadId } = {}) => {
+      if (!threadId) return;
+      try {
+        await assertThreadAccess(userId, threadId);
+        socket.to(`thread:${threadId}`).emit('thread:typing:update', {
+          threadId,
+          userId,
+          fullName: socket.user.fullName,
+          isTyping: true,
+        });
+      } catch {
+        // Ignore unauthorized pings
+      }
+    });
+
+    socket.on('thread:typing:stop', async ({ threadId } = {}) => {
+      if (!threadId) return;
+      try {
+        await assertThreadAccess(userId, threadId);
+        socket.to(`thread:${threadId}`).emit('thread:typing:update', {
+          threadId,
+          userId,
+          fullName: socket.user.fullName,
+          isTyping: false,
+        });
+      } catch {
+        // Ignore unauthorized pings
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // Voice & Stage Presence State (join_voice, leave_voice, mute, raise_hand)
+    // -------------------------------------------------------------------------
+
+    const handleJoinVoice = async ({ channelId } = {}, ack) => {
+      try {
+        if (!channelId) throw new Error('channelId required');
+        const access = await resolveChannelAccess(userId, channelId);
+        if (!access.isMember) {
+          throw new Error('Join this server to enter voice/stage channels');
+        }
+        if (access.channel.type !== 'voice' && access.channel.type !== 'stage') {
+          throw new Error('Channel is not a voice or stage channel');
+        }
+
+        const isModerator =
+          access.isOwner ||
+          Boolean(access.permissions.manage_channels) ||
+          Boolean(access.permissions.manage_messages);
+
+        const participants = joinVoiceRoom(
+          channelId,
+          { ...socket.user, isModerator },
+          access.channel.type
+        );
+        socket.join(`voice:${channelId}`);
+        socket.join(`channel:${channelId}`);
+
+        const payload = { channelId, participants };
+        io.to(`channel:${channelId}`).emit('voice:state', payload);
+        io.to(`server:${access.channel.server_id}`).emit('voice:state', payload);
+        ack?.({ ok: true, ...payload });
+      } catch (err) {
+        ack?.({ ok: false, error: err.message });
+      }
+    };
+
+    const handleLeaveVoice = async ({ channelId } = {}, ack) => {
+      try {
+        if (!channelId) throw new Error('channelId required');
+        const participants = leaveVoiceRoom(channelId, userId);
+        socket.leave(`voice:${channelId}`);
+
+        const payload = { channelId, participants };
+        io.to(`channel:${channelId}`).emit('voice:state', payload);
+
+        try {
+          const access = await resolveChannelAccess(userId, channelId);
+          io.to(`server:${access.channel.server_id}`).emit('voice:state', payload);
+        } catch {
+          // Channel may have been deleted
+        }
+        ack?.({ ok: true, ...payload });
+      } catch (err) {
+        ack?.({ ok: false, error: err.message });
+      }
+    };
+
+    socket.on('join_voice', handleJoinVoice);
+    socket.on('voice:join', handleJoinVoice);
+    socket.on('leave_voice', handleLeaveVoice);
+    socket.on('voice:leave', handleLeaveVoice);
+
+    socket.on('voice:mute', async ({ channelId, muted, deafened } = {}, ack) => {
+      try {
+        if (!channelId) throw new Error('channelId required');
+        const participants = updateVoiceMuteState(channelId, userId, {
+          muted,
+          deafened,
+        });
+        if (!participants) throw new Error('Not currently connected to this voice room');
+        const payload = { channelId, participants };
+        io.to(`channel:${channelId}`).emit('voice:state', payload);
+        ack?.({ ok: true, ...payload });
+      } catch (err) {
+        ack?.({ ok: false, error: err.message });
+      }
+    });
+
+    socket.on('raise_hand', async ({ channelId, raised = true } = {}, ack) => {
+      try {
+        if (!channelId) throw new Error('channelId required');
+        const participants = setStageHandRaised(channelId, userId, raised);
+        if (!participants) throw new Error('Not connected to this stage channel');
+        const payload = { channelId, participants };
+        io.to(`channel:${channelId}`).emit('voice:state', payload);
+        ack?.({ ok: true, ...payload });
+      } catch (err) {
+        ack?.({ ok: false, error: err.message });
+      }
+    });
+
+    socket.on('voice:raise_hand', async ({ channelId, raised = true } = {}, ack) => {
+      try {
+        if (!channelId) throw new Error('channelId required');
+        const participants = setStageHandRaised(channelId, userId, raised);
+        if (!participants) throw new Error('Not connected to this stage channel');
+        const payload = { channelId, participants };
+        io.to(`channel:${channelId}`).emit('voice:state', payload);
+        ack?.({ ok: true, ...payload });
+      } catch (err) {
+        ack?.({ ok: false, error: err.message });
+      }
+    });
+
+    socket.on(
+      'voice:promote_speaker',
+      async ({ channelId, targetUserId, isSpeaker = true } = {}, ack) => {
+        try {
+          if (!channelId || !targetUserId) {
+            throw new Error('channelId and targetUserId are required');
+          }
+          const access = await resolveChannelAccess(userId, channelId);
+          const isMod =
+            access.isOwner ||
+            Boolean(access.permissions.manage_channels) ||
+            Boolean(access.permissions.manage_messages);
+          if (!isMod) {
+            throw new Error('Missing moderator permissions for Stage speaker promotion');
+          }
+          const participants = setStageSpeakerState(channelId, targetUserId, isSpeaker);
+          if (!participants) throw new Error('Target user is not in the stage channel');
+          const payload = { channelId, participants };
+          io.to(`channel:${channelId}`).emit('voice:state', payload);
+          ack?.({ ok: true, ...payload });
+        } catch (err) {
+          ack?.({ ok: false, error: err.message });
+        }
+      }
+    );
+
+    // -------------------------------------------------------------------------
+    // Disconnect Cleanup (Presence + Voice Rooms)
+    // -------------------------------------------------------------------------
+
     socket.on('disconnect', async () => {
       const set = activeSocketsByUser.get(userId);
       if (set) {
         set.delete(socket.id);
         if (set.size > 0) return;
         activeSocketsByUser.delete(userId);
+      }
+
+      const affectedChannels = leaveAllVoiceRooms(userId);
+      for (const chId of affectedChannels) {
+        io.to(`channel:${chId}`).emit('voice:state', {
+          channelId: chId,
+          participants: getVoiceRoomParticipants(chId),
+        });
       }
 
       try {
@@ -184,6 +560,12 @@ export function attachSocketServer(httpServer) {
       }
     });
   });
+
+  const origClose = io.close.bind(io);
+  io.close = (cb) => {
+    clearInterval(reminderTimer);
+    return origClose(cb);
+  };
 
   return io;
 }

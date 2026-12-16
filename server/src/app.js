@@ -18,6 +18,11 @@ import connectionRoutes from './routes/connectionRoutes.js';
 import circleRoutes from './routes/circleRoutes.js';
 import conversationRoutes from './routes/conversationRoutes.js';
 import feedRoutes from './routes/feed.js';
+import serverRoutes from './routes/serverRoutes.js';
+import channelRoutes from './routes/channelRoutes.js';
+import threadRoutes from './routes/threadRoutes.js';
+import chatRichRoutes from './routes/chatRichRoutes.js';
+import { LOCAL_UPLOADS_DIR } from './utils/storage.js';
 import { requireAuth } from './middleware/auth.js';
 import { getMyProfile, patchMyProfile } from './controllers/userController.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
@@ -35,6 +40,7 @@ export function createApp() {
   app.use(buildCorsMiddleware());
   app.use(express.json({ limit: '1mb' }));
   app.use(cookieParser());
+  app.use('/uploads', express.static(LOCAL_UPLOADS_DIR));
 
   app.get('/api/health', (_req, res) => {
     res.json({
@@ -57,6 +63,10 @@ export function createApp() {
   app.use('/api/circles', circleRoutes);
   app.use('/api/conversations', conversationRoutes);
   app.use('/api/feed', feedRoutes);
+  app.use('/api/servers', serverRoutes);
+  app.use('/api/channels', channelRoutes);
+  app.use('/api/threads', threadRoutes);
+  app.use('/api', chatRichRoutes);
 
   // Serve built Vite SPA in production when client/dist exists (Render single-service ready)
   const clientDistPath = path.resolve(__dirname, '../../client/dist');
