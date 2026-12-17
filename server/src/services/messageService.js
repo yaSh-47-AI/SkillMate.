@@ -188,6 +188,7 @@ export async function getConversationMessages(
   const res = await query(
     `SELECT m.id, m.conversation_id, m.sender_id,
             COALESCE(NULLIF(m.content, ''), m.body) AS body,
+            m.message_type, m.metadata,
             m.created_at, m.edited_at,
             u.full_name AS sender_name, u.avatar_url AS sender_avatar
      FROM messages m
@@ -211,6 +212,8 @@ export async function getConversationMessages(
       senderName: row.sender_name || 'Member',
       senderAvatar: row.sender_avatar || null,
       body: row.body,
+      messageType: row.message_type || 'text',
+      metadata: row.metadata || {},
       createdAt: row.created_at,
       editedAt: row.edited_at,
     }));

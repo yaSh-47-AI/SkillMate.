@@ -3,6 +3,7 @@ import { env } from './config/env.js';
 import { pool, testDbConnection } from './config/db.js';
 import { ensureFeedTables } from './db/ensureFeedTables.js';
 import { ensureDiscordTables } from './db/ensureDiscordTables.js';
+import { ensureCallTables } from './db/ensureCallTables.js';
 import { createApp } from './app.js';
 import { attachSocketServer } from './sockets/index.js';
 
@@ -12,7 +13,8 @@ async function bootstrap() {
     console.log(`[PostgreSQL] Connected (${new Date(dbNow).toISOString()})`);
     await ensureFeedTables();
     await ensureDiscordTables();
-    console.log('[PostgreSQL] Feed & Discord community tables verified');
+    await ensureCallTables();
+    console.log('[PostgreSQL] Feed, Discord community & calling tables verified');
   } catch (err) {
     console.error('[PostgreSQL] Failed to connect at startup:', err.message);
     process.exit(1);

@@ -22,6 +22,7 @@ import serverRoutes from './routes/serverRoutes.js';
 import channelRoutes from './routes/channelRoutes.js';
 import threadRoutes from './routes/threadRoutes.js';
 import chatRichRoutes from './routes/chatRichRoutes.js';
+import callRoutes from './routes/callRoutes.js';
 import { LOCAL_UPLOADS_DIR } from './utils/storage.js';
 import { requireAuth } from './middleware/auth.js';
 import { getMyProfile, patchMyProfile } from './controllers/userController.js';
@@ -66,6 +67,7 @@ export function createApp() {
   app.use('/api/servers', serverRoutes);
   app.use('/api/channels', channelRoutes);
   app.use('/api/threads', threadRoutes);
+  app.use('/api/calls', callRoutes);
   app.use('/api', chatRichRoutes);
 
   // Serve built Vite SPA in production when client/dist exists (Render single-service ready)

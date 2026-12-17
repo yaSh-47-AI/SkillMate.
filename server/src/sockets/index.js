@@ -27,6 +27,7 @@ import {
   setStageSpeakerState,
   updateVoiceMuteState,
 } from './voiceState.js';
+import { createCallSignalingManager } from './callSignaling.js';
 
 function extractSocketToken(socket) {
   if (socket.handshake.auth?.token) {
@@ -49,6 +50,7 @@ export function attachSocketServer(httpServer) {
 
   // Track active socket IDs per user so presence stays online across multiple tabs
   const activeSocketsByUser = new Map();
+  const callSignaling = createCallSignalingManager(io, activeSocketsByUser);
 
   // Periodic bookmark reminder checker (every 60 seconds)
   const reminderTimer = setInterval(() => {
@@ -98,6 +100,7 @@ export function attachSocketServer(httpServer) {
     userSet.add(socket.id);
 
     socket.join(`user:${userId}`);
+    callSignaling.registerSocketHandlers(socket);
 
     try {
       const [convIds, serverIds] = await Promise.all([
@@ -543,6 +546,7 @@ export function attachSocketServer(httpServer) {
           participants: getVoiceRoomParticipants(chId),
         });
       }
+      callSignaling.handleUserDisconnect(userId);
 
       try {
         const now = new Date();
@@ -564,6 +568,7 @@ export function attachSocketServer(httpServer) {
   const origClose = io.close.bind(io);
   io.close = (cb) => {
     clearInterval(reminderTimer);
+    callSignaling.cleanupAll();
     return origClose(cb);
   };
 

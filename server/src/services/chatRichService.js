@@ -202,6 +202,8 @@ export async function hydrateMessages(rows, viewerId, client = null) {
       senderAvatar: row.sender_avatar || null,
       content: text,
       body: text,
+      messageType: row.message_type || 'text',
+      metadata: row.metadata || {},
       isTts: Boolean(row.is_tts),
       suppressEmbeds: Boolean(row.suppress_embeds),
       linkPreviews: Array.isArray(row.link_previews) ? row.link_previews : [],
@@ -227,7 +229,8 @@ async function fetchMessageRowsByIds(ids, client = null) {
   const executor = client ?? { query };
   const res = await executor.query(
     `SELECT m.id, m.conversation_id, m.dm_room_id, m.channel_id, m.thread_id,
-            m.sender_id, m.content, m.body, m.is_tts, m.suppress_embeds,
+            m.sender_id, m.content, m.body, m.message_type, m.metadata,
+            m.is_tts, m.suppress_embeds,
             m.link_previews, m.attachments, m.sticker_id,
             m.source_channel_id, m.source_message_id,
             m.is_pinned, m.pinned_by, m.pinned_at,
@@ -321,7 +324,8 @@ export async function listChannelMessages(
 
   const res = await query(
     `SELECT m.id, m.conversation_id, m.dm_room_id, m.channel_id, m.thread_id,
-            m.sender_id, m.content, m.body, m.is_tts, m.suppress_embeds,
+            m.sender_id, m.content, m.body, m.message_type, m.metadata,
+            m.is_tts, m.suppress_embeds,
             m.link_previews, m.attachments, m.sticker_id,
             m.source_channel_id, m.source_message_id,
             m.is_pinned, m.pinned_by, m.pinned_at,
@@ -361,7 +365,8 @@ export async function listThreadMessages(
 
   const res = await query(
     `SELECT m.id, m.conversation_id, m.dm_room_id, m.channel_id, m.thread_id,
-            m.sender_id, m.content, m.body, m.is_tts, m.suppress_embeds,
+            m.sender_id, m.content, m.body, m.message_type, m.metadata,
+            m.is_tts, m.suppress_embeds,
             m.link_previews, m.attachments, m.sticker_id,
             m.source_channel_id, m.source_message_id,
             m.is_pinned, m.pinned_by, m.pinned_at,
@@ -705,7 +710,8 @@ export async function listPinnedMessages(userId, { channelId, threadId, conversa
 
   const res = await query(
     `SELECT m.id, m.conversation_id, m.dm_room_id, m.channel_id, m.thread_id,
-            m.sender_id, m.content, m.body, m.is_tts, m.suppress_embeds,
+            m.sender_id, m.content, m.body, m.message_type, m.metadata,
+            m.is_tts, m.suppress_embeds,
             m.link_previews, m.attachments, m.sticker_id,
             m.source_channel_id, m.source_message_id,
             m.is_pinned, m.pinned_by, m.pinned_at,
@@ -1342,7 +1348,8 @@ export async function searchMessages(
 
   const res = await query(
     `SELECT m.id, m.conversation_id, m.dm_room_id, m.channel_id, m.thread_id,
-            m.sender_id, m.content, m.body, m.is_tts, m.suppress_embeds,
+            m.sender_id, m.content, m.body, m.message_type, m.metadata,
+            m.is_tts, m.suppress_embeds,
             m.link_previews, m.attachments, m.sticker_id,
             m.source_channel_id, m.source_message_id,
             m.is_pinned, m.pinned_by, m.pinned_at,
